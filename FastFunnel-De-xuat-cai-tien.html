@@ -108,7 +108,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
  --brand-red:#da2028;--brand-blue:#1f4286;--brand-yellow:#fad106;--brand-gold:#f5ac1b;--brand-orange:#ec8021;
  --blue-100:#dbe4f4;--blue-200:#b7c8e8;--blue-300:#8aa4d4;--blue-400:#5a7bb8;--blue-600:#19366d;
  --surface-100:#f7f8fb;--surface-200:#ffffff;--surface-300:#eaeef6;
- --ink:#0e1f3e;--ink-muted:#4a5878;--hairline:#c9d2e3;--action:#1f4286;--on-action:#ffffff;--link:#1f4286;
+ --ink:#0e1f3e;--ink-muted:#4a5878;--hairline:#c9d2e3;--action:#1f4286;--on-action:#ffffff;--link:#1f4286;--success:#1a7f4b;--danger:#b81a21;
  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;
  --radius-sm:8px;--radius-md:14px;--radius-lg:24px;--radius-pill:999px;
  --shadow-soft:0 8px 24px rgba(14,31,62,.10);--shadow-cta:0 6px 16px rgba(218,32,40,.28);
@@ -151,7 +151,7 @@ nav a[aria-current],nav a:hover{background:var(--surface-300);color:var(--ink)}
 
 .intro{flex-direction:column;text-align:center;padding:var(--space-12) 0 var(--space-8)}
 .intro .byline{margin:0 0 var(--space-3);text-wrap:balance}.byline strong{color:var(--brand-blue)}.byline span{white-space:nowrap}
-.intro p{color:var(--ink-muted);margin:var(--space-4) auto var(--space-6);max-width:710px;text-wrap:balance}
+.intro p{color:var(--ink-muted);margin:var(--space-4) auto 0;max-width:710px;text-wrap:balance}
 .switch{gap:var(--space-1);border-radius:var(--radius-pill);background:var(--surface-300);padding:var(--space-1);width:max-content}
 .switch button{color:var(--ink-muted);padding:0 20px;font-weight:600}
 .switch button[aria-pressed=false]:hover{background:var(--blue-100);color:var(--ink)}
@@ -191,7 +191,7 @@ nav a[aria-current],nav a:hover{background:var(--surface-300);color:var(--ink)}
 .timeline button:before{width:100%;background:var(--hairline)}.timeline span{width:var(--p,0%);background:var(--brand-blue)}
 .timeline button[aria-pressed=true]:before,.timeline button:hover:before{background:var(--blue-300)}
 
-#s2,#s3,#s4{padding-top:var(--space-12)}#s4{padding-bottom:var(--space-6)}
+#s1,#s2,#s3,#s4{padding-top:var(--space-12)}#s4{padding-bottom:var(--space-6)}
 .heading{gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-6)}
 #expand{padding:0 18px}#expand:hover{background:var(--surface-300)}
 #req{padding:0 var(--space-6)}details+details{border-top:1px solid var(--hairline)}
@@ -265,19 +265,218 @@ footer{justify-content:flex-end;padding:0 0 var(--space-8)}footer a{display:grid
  .tests{border-radius:var(--radius-md)}tr[hidden]{display:table-row!important}table{font-size:9.5pt;line-height:1.38}td,th{padding:9px 12px}td:first-child,thead{font-size:9pt}
  #s4{margin-top:24px}.decisions{gap:10px}.decisions li{padding:12px;border-radius:var(--radius-md);break-inside:avoid}.decisions li:before{display:none}.decisions b{font-size:10pt;margin:0 0 5px}
 }
+
+/* ===== Demo thao tác ===== */
+.demo{display:none}.js .demo{display:block}
+.demo-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-4)}
+.demo-head p,.demo-end{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}
+#again{flex:none;padding:0 18px}#again:hover{background:var(--surface-300)}
+#tabs{width:100%;margin-bottom:var(--space-4)}
+#tabs button{flex:1;padding:0 10px}#tabs i{font-style:normal;font-variant-numeric:tabular-nums}
+.frame{position:relative;background:var(--surface-200);border:1px solid var(--hairline);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);overflow:hidden}
+.site{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);height:64px;padding:0 var(--space-8);border-bottom:1px solid var(--hairline)}
+.site img{height:28px;width:auto;display:block}.site span{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted);text-align:right}.site b{color:var(--ink);white-space:nowrap}
+.view{padding:var(--space-8);min-height:520px;animation:view .22s ease-out}
+.view h3{font-size:24px;line-height:32px;outline:0}.view h4{margin:0;font-size:16px;line-height:26px;font-weight:700}
+.view:not([data-view="1"]){background:var(--surface-100)}
+@keyframes view{from{opacity:0;transform:translateY(8px)}}
+.muted{color:var(--ink-muted)}.small{font-size:13px;line-height:20px;color:var(--ink-muted)}
+.cta{min-height:52px;padding:0 32px 0 44px;font-size:16px;line-height:24px;color:#fff;background:
+ radial-gradient(circle at 100% 100%,var(--brand-blue) 0,transparent 46px),
+ linear-gradient(110deg,var(--brand-yellow) 0,var(--brand-gold) 10px,var(--brand-orange) 24px,var(--brand-red) 46px,var(--brand-red) 100%)}
+.cta:hover:not(:disabled){filter:saturate(1.12) brightness(1.04);transform:translateY(-1px);box-shadow:var(--shadow-cta)}
+.cta:disabled{background:var(--hairline);color:var(--ink-muted);cursor:not-allowed}
+.wide-btn{width:100%}
+
+/* 1. Ước tính */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-12);margin-top:var(--space-6)}
+.calc-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
+.calc-row label{font-weight:600;white-space:nowrap}
+.num{display:flex;align-items:center;gap:var(--space-2);height:48px;padding:0 var(--space-4);border:1px solid var(--blue-400);border-radius:var(--radius-sm);background:var(--surface-200);color:var(--ink-muted);font-weight:500}
+.num:focus-within,.field-box:focus-within{outline:3px solid var(--link);outline-offset:1px}
+.num input{flex:none;border:0;outline:0;padding:0;background:transparent;text-align:right;font:700 16px/26px var(--font-sans);color:var(--brand-blue);width:112px;font-variant-numeric:tabular-nums}
+#termText{width:28px}
+input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:100%;height:44px;margin:4px 0 0;background:transparent;cursor:pointer;--track:linear-gradient(to right,var(--action) var(--p,0%),var(--blue-200) var(--p,0%))}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:var(--track)}
+input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:var(--track)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--action);border:4px solid #fff;box-shadow:0 0 0 1px var(--action),0 2px 6px rgba(14,31,62,.25)}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;width:26px;height:26px;border-radius:50%;background:var(--action);border:4px solid #fff;box-shadow:0 0 0 1px var(--action)}
+input[type=range]:focus-visible{outline:0}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1px var(--action),0 0 0 4px #fff,0 0 0 7px var(--link)}
+input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 1px var(--action),0 0 0 4px #fff,0 0 0 7px var(--link)}
+.ends{display:flex;justify-content:space-between;font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted);margin-bottom:var(--space-6);font-variant-numeric:tabular-nums}
+.voucher{display:grid;grid-template-columns:minmax(0,1fr) auto;border-radius:var(--radius-md);background:linear-gradient(180deg,#fffbe0 0%,#fff4b8 100%);border:1px solid var(--brand-gold)}
+.voucher>div{padding:var(--space-3) var(--space-4)}.voucher>div+div{border-left:2px dashed var(--brand-gold);text-align:center;display:grid;align-content:center}
+.voucher em{display:inline-block;font:700 13px/20px var(--font-sans);color:#fff;background:var(--brand-red);border-radius:999px;padding:0 10px;margin-bottom:4px}
+.voucher p{line-height:24px}.voucher b{white-space:nowrap}
+.pay{display:flex;flex-direction:column}
+.pay-box{border-radius:var(--radius-lg);background:linear-gradient(180deg,#eef2fa 0%,#dbe4f4 100%);padding:var(--space-8) var(--space-4);text-align:center}
+.pay-box p{font-weight:600}
+.figure{display:block;font-size:32px;line-height:36px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.figure small{font-size:16px;letter-spacing:0}
+.pay-box .figure{font-size:44px;line-height:52px;color:var(--brand-red);margin:var(--space-1) 0}
+.pay-box s{color:var(--ink-muted);font-weight:600;font-variant-numeric:tabular-nums}
+.pay-box dl,.sum dl{margin:0}
+.pay-box dl{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);margin-top:var(--space-4);padding-top:var(--space-4);border-top:1px solid var(--blue-200)}
+dt{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}dd{margin:0;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pay .cta{align-self:center;margin:var(--space-6) 0 var(--space-4)}
+
+/* 2–4. Thẻ biểu mẫu */
+.steps3{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);max-width:480px;margin:0 auto var(--space-6);padding:0;text-align:center;font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}
+.steps3 li{position:relative}
+.steps3 li+li:before{content:"";position:absolute;top:15px;right:calc(50% + 24px);width:calc(100% - 48px);height:2px;background:var(--hairline)}
+.steps3 i{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 6px;border-radius:50%;background:var(--surface-300);color:var(--ink-muted);font-style:normal;font-weight:700}
+.steps3 .on i{background:var(--action);color:#fff}.steps3 .on,.steps3 .ok{color:var(--ink)}
+.steps3 .ok i{background:var(--success);color:#fff}.steps3 .on:before,.steps3 .ok:before{background:var(--success)!important}.steps3 .ic{width:16px;height:16px;stroke-width:3}
+.duo{display:grid;grid-template-columns:minmax(0,460px) minmax(0,280px);justify-content:center;align-items:start;gap:var(--space-6)}
+.card{background:var(--surface-200);border:1px solid var(--hairline);border-radius:var(--radius-lg);padding:var(--space-6)}
+.solo{max-width:460px;margin-inline:auto}
+.card>.muted{margin:var(--space-1) 0 var(--space-6)}
+.field{margin-bottom:var(--space-4)}
+.field label{display:block;font-weight:600;margin-bottom:var(--space-1)}.field label span{font-weight:400;color:var(--ink-muted)}
+.field-box{display:flex;align-items:center;gap:var(--space-3);height:52px;padding:0 var(--space-4);border:1px solid var(--blue-400);border-radius:var(--radius-sm);background:var(--surface-200);color:var(--ink-muted)}
+.field-box input{flex:1;min-width:0;width:100%;height:100%;border:0;outline:0;padding:0;background:transparent;font:400 16px/26px var(--font-sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.field-box input::placeholder{color:var(--ink-muted);opacity:1}
+.hint{margin-top:var(--space-1)}
+.err{display:flex;gap:6px;align-items:flex-start;margin-top:var(--space-1);font-size:13px;line-height:20px;font-weight:500;color:var(--danger)}.err .ic{width:16px;height:16px;margin-top:2px}
+.bad .field-box{border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
+.check{display:grid;grid-template-columns:24px minmax(0,1fr);gap:var(--space-3);align-items:start;padding:var(--space-2) 0;margin-bottom:var(--space-3);cursor:pointer;font-size:14px;line-height:22px}
+.check input{width:24px;height:24px;margin:0;accent-color:var(--action)}
+.sample{display:flex;margin:var(--space-2) auto 0;padding:0 18px}.sample:hover{background:var(--surface-300)}
+.sum h4{margin-bottom:var(--space-3)}.sum dl{display:grid;gap:var(--space-3)}.sum button{margin-top:var(--space-4);width:100%;box-shadow:inset 0 0 0 2px currentColor}.sum button:hover{background:var(--surface-300)}
+.sms{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:var(--space-3);align-items:center;max-width:620px;margin:0 auto var(--space-6);padding:var(--space-3) var(--space-4) var(--space-3) var(--space-3);background:var(--surface-200);border:1px solid var(--hairline);border-radius:var(--radius-md);box-shadow:var(--shadow-soft);animation:sms .3s .35s ease-out both}
+@keyframes sms{from{opacity:0;transform:translateY(-16px)}}
+.sq{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--radius-md);background:var(--action);color:#fff}
+.sms p{font-size:14px;line-height:20px}.sms button{padding:0 16px;background:var(--surface-300)}.sms button:hover{background:var(--blue-100)}
+#otp{font-size:24px;font-weight:700;letter-spacing:.3em}#otp::placeholder{font-weight:400;opacity:.5}
+.resend{text-align:center;margin-bottom:var(--space-3);min-height:44px;display:grid;place-items:center}
+.wait{text-align:center}
+.ring{position:relative;display:grid;place-items:center;width:200px;height:200px;margin:var(--space-6) auto}
+.ring:before,.ring:after{content:"";position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 14px),#000 calc(100% - 13px));mask:radial-gradient(closest-side,transparent calc(100% - 14px),#000 calc(100% - 13px))}
+.ring:before{background:var(--surface-300)}
+.ring:after{background:conic-gradient(var(--brand-yellow),var(--brand-orange),var(--brand-red) calc(var(--p)*1%),transparent 0)}
+.tasks{list-style:none;padding:0;margin:0;text-align:left;display:grid;gap:var(--space-3)}
+.tasks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:var(--space-3);align-items:start;margin:0;padding:0;color:var(--ink-muted)}
+.dot{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--surface-300);color:var(--ink-muted);font-size:13px;font-weight:700}.dot .ic{width:14px;height:14px;stroke-width:3}
+.tasks .ok{color:var(--ink)}.tasks .ok .dot{background:var(--success);color:#fff}
+
+/* 5. Gói vay */
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--space-4);margin:var(--space-6) 0;border:0;padding:0;min-width:0}
+.offer{position:relative;display:block;cursor:pointer}
+.offer:hover{border-color:var(--blue-400)}
+.offer:has(:checked){border-color:var(--action);box-shadow:inset 0 0 0 1px var(--action)}
+.offer:has(:focus-visible){outline:3px solid var(--link);outline-offset:3px}
+.offer input{position:absolute;top:24px;right:24px;width:24px;height:24px;margin:0;accent-color:var(--action);outline:0}
+.offer .tag{display:inline-block;margin-left:var(--space-2);padding:0 10px;border-radius:999px;background:var(--brand-yellow);color:var(--ink);font-size:13px;line-height:22px;font-weight:600}
+.offer .top{display:block;padding-right:36px;font-weight:700}
+.offer .figure{color:var(--brand-blue);margin:var(--space-2) 0 var(--space-4)}
+.offer dl{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3) var(--space-4);margin:0;padding-top:var(--space-4);border-top:1px solid var(--hairline)}
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-6);align-items:center}
+.next h4{margin-bottom:var(--space-3)}
+#stop{margin-top:var(--space-4);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:#eef2fa}
+.demo-end{margin-top:var(--space-3)}
+@media screen and (max-width:940px){
+ .calc{gap:var(--space-6)}.pay-box .figure{font-size:36px;line-height:44px}
+}
+@media screen and (max-width:833px){
+ #tabs{max-width:none}#tabs button{flex:0 0 44px;padding:0}#tabs button span{display:none}#tabs button[aria-pressed=true]{flex:1}#tabs button[aria-pressed=true] span{display:inline}
+ #tabs{justify-content:space-between}
+ .site{height:56px;padding:0 var(--space-4)}.view{padding:var(--space-6) var(--space-4);min-height:0}
+ .calc,.duo,.next{grid-template-columns:minmax(0,1fr)}
+ .duo{gap:var(--space-4)}.duo .sum{order:-1}.sum{padding:var(--space-4)}.sum dl{grid-template-columns:repeat(3,auto)}.sum dl{gap:var(--space-2)}.sum{position:relative}.sum button{position:absolute;top:6px;right:8px;width:auto;margin:0;padding:0 12px;box-shadow:none}
+ .card:not(.sum){padding:var(--space-4)}.offer input{top:16px;right:16px}
+ .cta{width:100%}.pay .cta{margin-top:var(--space-4)}
+}
+@media screen and (max-width:480px){
+ .demo-head{align-items:flex-start}#again{padding:0;margin-top:-6px}
+ .site span i{display:none}
+ .sum dl{font-size:14px}.sms{grid-template-columns:44px minmax(0,1fr)}.sms button{grid-column:1/-1}
+ .voucher>div{padding:var(--space-3)}.offer .figure{font-size:28px;line-height:36px}.offer .figure small{font-size:14px}.num{padding:0 var(--space-3)}#amountText+span{display:none}
+}
+@media screen and (max-width:380px){
+ .sum dl{grid-template-columns:1fr 1fr}.pay-box dl,.offer dl{gap:var(--space-2)}.offer dd{font-size:15px}
+}
+@media screen and (max-width:340px){.calc-row label{white-space:normal}.offer dl{grid-template-columns:1fr}.offer .figure{font-size:24px}}
+.site i{font-style:normal}
+@media(prefers-reduced-motion:reduce){.view,.sms{animation:none}.cta:hover:not(:disabled){transform:none}}
+@media print{.js .demo{display:none}}
 </style></head>
 <body id="top">
 <header><div class="wrap"><span>Đề xuất nghiệp vụ</span><time datetime="2026-12-24">24 tháng 12, 2026</time></div></header>
 <div class="sub"><div class="wrap">
 <a class="brand" href="#top"><img src="data:image/webp;base64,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" width="125" height="28" alt="HD SAISON"><span>Fast Funnel</span></a>
-<nav id="nav" aria-label="Mục lục"><a href="#s1">Sơ đồ luồng</a><a href="#s2">Yêu cầu nghiệp vụ</a><a href="#s3">Nghiệm thu</a><a href="#s4">Cần xác nhận</a></nav>
+<nav id="nav" aria-label="Mục lục"><a href="#demo">Demo</a><a href="#s1">Sơ đồ luồng</a><a href="#s2">Yêu cầu</a><a href="#s3">Nghiệm thu</a><a href="#s4">Cần xác nhận</a></nav>
 <button id="print"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>In / Lưu PDF</button>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Mục lục"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16"/></svg></button></div></div>
 <main>
-<section id="s1">
+<section id="demo">
 <div class="intro wrap"><div class="byline"><strong>Team Công nghệ</strong> <span>thuộc chức năng <strong>SCL</strong></span></div><h1>Góp ý cải tiến luồng Fast Funnel</h1>
 <p>Team đề xuất ghi nhận thông tin ngay khi khách gửi biểu mẫu đầu tiên, rút gọn bước chọn gói vay và hỗ trợ cả những khách dừng trước khi có mã QR.</p>
-<div class="switch" id="compare" role="group" aria-label="Chọn sơ đồ"><button aria-pressed="true">Đề xuất</button><button aria-pressed="false">Luồng gốc</button><button aria-pressed="false">Hỗ trợ</button></div></div>
+</div>
+<div class="demo wrap" id="demobox">
+<div class="demo-head"><div><h2>Demo thao tác</h2><p>Số liệu minh họa. Trang không lưu và không gửi thông tin bạn nhập.</p></div><button id="again">Làm lại</button></div>
+<div class="switch" id="tabs" role="group" aria-label="Chuyển nhanh đến màn hình"><button aria-label="1. Ước tính khoản vay"><i>1</i><span>Ước tính</span></button><button aria-label="2. Nhập thông tin"><i>2</i><span>Nhập thông tin</span></button><button aria-label="3. Nhập OTP"><i>3</i><span>Nhập OTP</span></button><button aria-label="4. Chờ kết quả"><i>4</i><span>Chờ kết quả</span></button><button aria-label="5. Gói vay"><i>5</i><span>Gói vay</span></button></div>
+<div class="frame" id="frame">
+<div class="site"><img id="demologo" alt="HD SAISON"><span><i>Gọi tổng đài </i><b>1900 55 88 54</b></span></div>
+
+<div class="view" data-view="1">
+<h3 tabindex="-1">Ước tính khoản vay</h3>
+<div class="calc"><div>
+<div class="calc-row"><label for="amountText">Số tiền cần vay</label><div class="num"><input id="amountText" inputmode="numeric" autocomplete="off"><span>VNĐ</span></div></div>
+<input type="range" id="amount" aria-label="Kéo để chọn số tiền cần vay"><div class="ends"><span id="amountMin"></span><span id="amountMax"></span></div>
+<div class="calc-row"><label for="termText">Kỳ hạn vay</label><div class="num"><input id="termText" inputmode="numeric" autocomplete="off"><span>tháng</span></div></div>
+<input type="range" id="term" aria-label="Kéo để chọn kỳ hạn vay"><div class="ends"><span id="termMin"></span><span id="termMax"></span></div>
+<div class="voucher"><div><em>HOT</em><p>Giảm tiền góp khi đăng ký vay online</p></div><div><span>Giảm ngay</span><b data-out="cut"></b></div></div>
+</div><div class="pay">
+<div class="pay-box"><p>Tiền góp hằng tháng</p><span class="figure"><span data-out="monthly"></span> <small>VNĐ</small></span><s data-out="before"></s>
+<dl><div><dt>Tương đương mỗi ngày</dt><dd data-out="daily"></dd></div><div><dt>Tổng tiền phải trả</dt><dd data-out="total"></dd></div></dl></div>
+<button class="cta" id="start">Kiểm tra miễn phí</button>
+<p class="small" id="terms"></p>
+</div></div></div>
+
+<div class="view" data-view="2" hidden>
+<ol class="steps3" data-at="0"></ol>
+<div class="duo"><form class="card" id="info" novalidate>
+<h3 tabindex="-1">Tìm gói vay phù hợp</h3><p class="muted">Nhập số điện thoại để nhận mã xác thực và xem gói vay.</p>
+<div class="field" data-field="phone"><label for="phone">Số điện thoại</label><div class="field-box"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></svg><input id="phone" type="tel" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Ví dụ 0900 000 000" aria-describedby="phoneErr"></div><p class="err" id="phoneErr" hidden></p></div>
+<div class="field" data-field="cccd"><label for="cccd">Số CCCD <span>(không bắt buộc)</span></label><div class="field-box"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 19a4 4 0 0 0-8 0" /> <path d="M16 10h2" /> <path d="M16 14h2" /> <circle cx="9" cy="12" r="3" /> <rect x="2" y="5" width="20" height="14" rx="2" /></svg><input id="cccd" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="12 chữ số" aria-describedby="cccdHint cccdErr"></div><p class="small hint" id="cccdHint">Dùng để tra cứu ưu đãi dành riêng cho bạn.</p><p class="err" id="cccdErr" hidden></p></div>
+<div class="field" data-field="income"><label for="income">Thu nhập hằng tháng <span>(không bắt buộc)</span></label><div class="field-box"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg><input id="income" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Ví dụ 12.000.000" aria-describedby="incomeHint"><span>VNĐ</span></div><p class="small hint" id="incomeHint">Giúp tăng khả năng được duyệt vay.</p></div>
+<div data-field="agree"><label class="check"><input type="checkbox" id="agree" aria-describedby="agreeErr"><span>Tôi đồng ý để HD SAISON xử lý dữ liệu cá nhân ở trên nhằm tìm gói vay và liên hệ tư vấn.</span></label><p class="err" id="agreeErr" hidden style="margin:-8px 0 12px"></p></div>
+<button class="cta wide-btn">Tìm gói vay</button>
+<button type="button" class="sample" id="fill">Điền dữ liệu mẫu</button>
+</form>
+<aside class="card sum"><h4>Khoản vay đang xem</h4><dl><div><dt>Số tiền</dt><dd data-out="amount"></dd></div><div><dt>Kỳ hạn</dt><dd data-out="term"></dd></div><div><dt>Góp mỗi tháng</dt><dd data-out="monthlyFull"></dd></div></dl><button type="button" id="edit">Sửa khoản vay</button></aside></div></div>
+
+<div class="view" data-view="3" hidden>
+<div class="sms" id="sms"><span class="sq"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></svg></span><p><b>HDSAISON</b> · tin nhắn mô phỏng<br>Mã xác thực của bạn là <b data-out="code"></b>. Không chia sẻ mã này với bất kỳ ai.</p><button type="button" id="usecode">Điền mã</button></div>
+<ol class="steps3" data-at="1"></ol>
+<form class="card solo" id="verify" novalidate>
+<h3 tabindex="-1">Nhập mã xác thực OTP</h3><p class="muted">Mã gồm 6 chữ số đã gửi đến <b data-out="masked" style="white-space:nowrap"></b>.</p>
+<div class="field" data-field="otp"><label for="otp">Mã OTP</label><div class="field-box"><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-describedby="otpErr"></div><p class="err" id="otpErr" hidden></p></div>
+<label class="check"><input type="checkbox" id="accept"><span>Tôi đồng ý với điều khoản và điều kiện của HD SAISON.</span></label>
+<div class="resend"><span class="small" id="left"></span><button type="button" id="resend" hidden style="padding:0 18px">Gửi lại mã</button></div>
+<button class="cta wide-btn" id="confirm" disabled>Xác nhận</button>
+</form></div>
+
+<div class="view" data-view="4" hidden>
+<ol class="steps3" data-at="2"></ol>
+<div class="card solo wait"><h3 tabindex="-1">Đang tìm gói vay tốt nhất cho bạn</h3><p class="muted" style="margin-bottom:0">Vui lòng không đóng trình duyệt.</p>
+<div class="ring" id="ring" role="timer" aria-label="Thời gian chờ tối đa 3 phút"><span class="figure" id="clock">03:00</span></div>
+<ul class="tasks" id="tasks" aria-live="polite"><li><span class="dot"></span><span>Xác thực số điện thoại</span></li><li><span class="dot"></span><span id="lookup"></span></li><li><span class="dot"></span><span>Tính số tiền góp cho từng gói</span></li></ul>
+<p class="small" style="margin-top:16px">Demo chạy nhanh: 3 phút chờ rút còn 6 giây.</p></div></div>
+
+<div class="view" data-view="5" hidden>
+<h3 tabindex="-1">Ưu đãi vay dành cho bạn</h3><p class="muted" id="found"></p>
+<div class="offers" id="offers" role="radiogroup" aria-label="Chọn gói vay"></div>
+<p class="small" id="offerNote" style="margin:-12px 0 24px"></p>
+<div class="card next"><div><h4>Làm sao để nhận tiền</h4><ul class="tasks"><li class="ok"><span class="dot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span><span>Kiểm tra miễn phí và nhận hạn mức vay</span></li><li><span class="dot">2</span><span>Hoàn thành hồ sơ và eKYC trên HPO</span></li><li><span class="dot">3</span><span>Ký hợp đồng và nhận tiền</span></li></ul></div>
+<button class="cta" id="go">Tiếp tục trên HPO</button></div>
+<p id="stop" role="status" hidden></p></div>
+</div>
+</div>
+</section>
+<section id="s1">
+<div class="wrap heading"><h2>Sơ đồ luồng</h2><div class="switch" id="compare" role="group" aria-label="Chọn sơ đồ"><button aria-pressed="true">Đề xuất</button><button aria-pressed="false">Luồng gốc</button><button aria-pressed="false">Hỗ trợ</button></div></div>
 <div class="stage"><div class="wide">
 <div class="controls">
 <div><h2 id="flowtitle">Luồng đề xuất</h2><span id="count">1 / 6</span></div>
@@ -412,4 +611,130 @@ one('#print').onclick=()=>window.print();
 document.documentElement.classList.add('js');
 select(0);active()
 })();
-</script></body></html>
+</script>
+<script>{
+'use strict';
+/* ----- Số liệu minh họa: thay bằng số chính thức tại đây ----- */
+const DEMO={
+ amount:{min:5e6,max:100e6,step:1e6,value:40e6},
+ term:{min:6,max:36,step:1,value:24},
+ cut:360000,                       // ưu đãi vay online, chia đều vào các kỳ góp
+ waitShown:180,waitReal:6,otpWait:180,code:'482913',
+ vip:{name:'Gói VIP',max:100e6,rate:18},
+ std:{name:'Gói tiêu chuẩn',max:70e6,rate:20},   // lãi suất phẳng, %/năm
+ sample:{phone:'0900000000',cccd:'079099000000',income:'12000000'}
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const nf=new Intl.NumberFormat('vi-VN'),vnd=n=>nf.format(Math.round(n)),digits=s=>s.replace(/\D/g,'');
+const TICK='<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const WARN='<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>';
+const s={step:1,amount:DEMO.amount.value,term:DEMO.term.value,vip:false};
+let timer=0;
+
+const quote=(amount,term,rate)=>{const before=amount/term+amount*rate/1200;const monthly=before-DEMO.cut/term;return{before,monthly,total:monthly*term}};
+const out=(k,v)=>$$(`[data-out="${k}"]`).forEach(e=>e.textContent=v);
+function money(){
+ const q=quote(s.amount,s.term,DEMO.std.rate);
+ for(const k of ['amount','term']){const c=DEMO[k],r=$('#'+k);r.value=s[k];r.style.setProperty('--p',100*(s[k]-c.min)/(c.max-c.min)+'%');r.setAttribute('aria-valuetext',k==='amount'?vnd(s[k])+' đồng':s[k]+' tháng');if(document.activeElement!==$('#'+k+'Text'))$('#'+k+'Text').value=vnd(s[k])}
+ out('monthly',vnd(q.monthly));out('monthlyFull',vnd(q.monthly)+' đ');out('before',vnd(q.before)+' VNĐ');out('daily',vnd(q.monthly/30)+' đ');out('total',vnd(q.total)+' đ');
+ out('amount',vnd(s.amount)+' đ');out('term',s.term+' tháng');out('cut',vnd(DEMO.cut)+' VNĐ')
+}
+for(const k of ['amount','term']){
+ const c=DEMO[k],r=$('#'+k),t=$('#'+k+'Text'),unit=k==='amount'?'':' tháng';
+ r.min=c.min;r.max=c.max;r.step=c.step;$('#'+k+'Min').textContent=vnd(c.min)+unit;$('#'+k+'Max').textContent=vnd(c.max)+unit;
+ const clamp=v=>Math.min(c.max,Math.max(c.min,Math.round(v/c.step)*c.step));
+ r.oninput=()=>{s[k]=+r.value;money()};
+ t.oninput=()=>{const v=+digits(t.value);t.value=v?vnd(v):'';if(v>=c.min&&v<=c.max){s[k]=clamp(v);money()}};
+ t.onblur=()=>{s[k]=clamp(+digits(t.value)||s[k]);setTimeout(money)};
+ t.onkeydown=e=>{if(e.key==='Enter')t.blur()}
+}
+$('#terms').textContent=`Tạm tính theo lãi suất phẳng ${DEMO.std.rate}%/năm, đã trừ ưu đãi ${vnd(DEMO.cut)} VNĐ, chưa gồm các loại phí. Kết quả thực tế tùy hồ sơ.`;
+
+$('#offerNote').textContent=`Số tiền góp đã trừ ưu đãi ${vnd(DEMO.cut)} đ, chưa gồm các loại phí.`;
+
+$$('.steps3').forEach(ol=>{const at=+ol.dataset.at;ol.innerHTML=['Nhập thông tin','Xác thực','Nhận kết quả'].map((n,i)=>`<li class="${i<at?'ok':i===at?'on':''}"${i===at?' aria-current="step"':''}><i>${i<at?TICK:i+1}</i>${n}</li>`).join('')});
+
+/* ----- Kiểm tra biểu mẫu ----- */
+const rules={
+ phone:()=>{const v=digits($('#phone').value);return !v?'Nhập số điện thoại để nhận mã xác thực.':/^0[35789]\d{8}$/.test(v)?'':'Số điện thoại cần 10 chữ số, bắt đầu bằng 03, 05, 07, 08 hoặc 09.'},
+ cccd:()=>{const v=digits($('#cccd').value);return !v||v.length===12?'':'Số CCCD cần đủ 12 chữ số. Có thể để trống.'},
+ agree:()=>$('#agree').checked?'':'Đánh dấu đồng ý để tiếp tục.'
+};
+function say(k,msg){
+ const box=$(`[data-field="${k}"]`),e=$('#'+k+'Err');box.classList.toggle('bad',!!msg);$('#'+k).setAttribute('aria-invalid',String(!!msg));
+ e.hidden=!msg;e.innerHTML=msg?WARN+'<span></span>':'';if(msg)e.lastChild.textContent=msg
+}
+for(const k of ['phone','cccd']){const f=$('#'+k);
+ f.oninput=()=>{const v=digits(f.value).slice(0,k==='phone'?10:12);f.value=k==='phone'?v.replace(/^(\d{4})(\d{1,3})?(\d{1,3})?$/,(m,a,b,c)=>[a,b,c].filter(Boolean).join(' ')):v;if(f.getAttribute('aria-invalid')==='true')say(k,rules[k]())};
+ f.onblur=()=>{if(f.value)say(k,rules[k]())}}
+$('#income').oninput=e=>{const v=digits(e.target.value).slice(0,11);e.target.value=v?vnd(+v):''};
+$('#agree').onchange=()=>say('agree','');
+function fill(){$('#phone').value=DEMO.sample.phone.replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3');$('#cccd').value=DEMO.sample.cccd;$('#income').value=vnd(+DEMO.sample.income);$('#agree').checked=true;Object.keys(rules).forEach(k=>say(k,''))}
+$('#fill').onclick=fill;
+$('#info').onsubmit=e=>{e.preventDefault();const bad=Object.keys(rules).filter(k=>{const m=rules[k]();say(k,m);return m});if(bad.length)$('#'+bad[0]).focus();else show(3)};
+
+/* ----- OTP ----- */
+const mmss=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+function countdown(){
+ clearInterval(timer);const end=Date.now()+DEMO.otpWait*1000;
+ const run=()=>{const n=Math.max(0,Math.ceil((end-Date.now())/1000));$('#left').textContent='Gửi lại mã sau '+mmss(n);$('#left').hidden=!n;$('#resend').hidden=!!n;if(!n)clearInterval(timer)};
+ run();timer=setInterval(run,500)
+}
+const ready=()=>$('#confirm').disabled=!($('#otp').value.length===6&&$('#accept').checked);
+$('#otp').oninput=e=>{e.target.value=digits(e.target.value).slice(0,6);say('otp','');ready()};
+$('#accept').onchange=ready;
+$('#usecode').onclick=()=>{$('#otp').value=DEMO.code;say('otp','');ready();($('#accept').checked?$('#confirm'):$('#accept')).focus()};
+$('#resend').onclick=()=>{$('#otp').value='';ready();countdown();$('#sms').style.animation='none';void $('#sms').offsetWidth;$('#sms').style.animation='';$('#otp').focus()};
+$('#verify').onsubmit=e=>{e.preventDefault();if($('#confirm').disabled)return;if($('#otp').value!==DEMO.code){say('otp','Mã chưa đúng. Xem lại tin nhắn rồi nhập lại.');$('#otp').select();return}show(4)};
+
+/* ----- Chờ kết quả ----- */
+function wait(){
+ const t0=Date.now(),li=[...$('#tasks').children];let done=-1;
+ $('#lookup').textContent=s.vip?'Tra cứu ưu đãi theo số CCCD':'Tìm gói tiêu chuẩn';
+ const run=()=>{
+  const p=Math.min(1,(Date.now()-t0)/1000/DEMO.waitReal);
+  $('#clock').textContent=mmss(Math.ceil(DEMO.waitShown*(1-p)));$('#ring').style.setProperty('--p',100-p*100);
+  const n=p>=1?3:p>.6?2:p>.12?1:0;
+  if(n!==done){done=n;li.forEach((e,i)=>{e.classList.toggle('ok',i<n);e.firstChild.innerHTML=i<n?TICK:i+1})}
+  if(p>=1){clearInterval(timer);timer=setTimeout(()=>show(5),500)}
+ };
+ run();timer=setInterval(run,50)
+}
+
+/* ----- Gói vay ----- */
+function offers(){
+ const list=s.vip?[DEMO.vip,DEMO.std]:[DEMO.std];
+ $('#found').textContent=s.vip?'Bạn đủ điều kiện nhận gói VIP. So sánh rồi chọn một gói.':'Bạn có thể đăng ký gói tiêu chuẩn. Nhập thêm CCCD ở bước trước để tra cứu ưu đãi riêng.';
+ $('#offers').innerHTML=list.map((o,i)=>{const a=Math.min(s.amount,o.max),q=quote(a,s.term,o.rate);
+  return `<label class="card offer"><input type="radio" name="offer" value="${o.name}"${i?'':' checked'}><span class="top">${o.name}${o===DEMO.vip?'<span class="tag">Ưu đãi riêng</span>':''}</span><span class="figure"><small>đến</small> ${vnd(o.max)} <small>VNĐ</small></span><dl><div><dt>Số tiền vay</dt><dd>${vnd(a)} đ</dd></div><div><dt>Góp mỗi tháng</dt><dd>${vnd(q.monthly)} đ</dd></div><div><dt>Kỳ hạn</dt><dd>${s.term} tháng</dd></div><div><dt>Lãi suất phẳng</dt><dd>${o.rate}%/năm</dd></div></dl></label>`}).join('');
+ $('#stop').hidden=true
+}
+$('#offers').onchange=()=>$('#stop').hidden=true;
+$('#go').onclick=()=>{const p=$('#stop');p.textContent=`Đã chọn ${$('[name=offer]:checked').value}. Demo dừng ở đây. Bước tiếp theo là HPO tạo mã hồ sơ và mã QR để khách hoàn tất trên ứng dụng.`;p.hidden=false;p.scrollIntoView({block:'nearest'})};
+
+/* ----- Chuyển màn hình ----- */
+function show(n,quiet){
+ clearInterval(timer);clearTimeout(timer);
+ if(n>2&&rules.phone())fill();
+ s.step=n;s.vip=digits($('#cccd').value).length===12;
+ const ph=digits($('#phone').value);out('masked',ph.slice(0,4)+' *** '+ph.slice(-3));
+ $$('.view').forEach(v=>v.hidden=+v.dataset.view!==n);
+ $$('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===n)));
+ if(n===3){$('#otp').value='';$('#accept').checked=false;say('otp','');ready();countdown()}
+ if(n===4)wait();
+ if(n===5)offers();
+ if(quiet)return;
+ $(`.view[data-view="${n}"] h3`).focus({preventScroll:true});
+ const y=$('#frame').getBoundingClientRect().top;
+ if(y<100||y>innerHeight*.6)scrollTo({top:scrollY+y-108,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
+}
+$$('#tabs button').forEach((b,i)=>b.onclick=()=>show(i+1));
+$('#start').onclick=()=>show(2);$('#edit').onclick=()=>show(1);
+$('#again').onclick=()=>{s.amount=DEMO.amount.value;s.term=DEMO.term.value;$('#info').reset();Object.keys(rules).forEach(k=>say(k,''));money();show(1)};
+$('#demologo').src=$('.brand img').src;out('code',DEMO.code.replace(/(\d{3})/,'$1 '));
+/* Giữ màn hình và khoản vay khi artifact cập nhật; không giữ số điện thoại, CCCD */
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({step:s.step,amount:s.amount,term:s.term}));
+const boot=d=>{if(d?.amount){s.amount=d.amount;s.term=d.term}money();show(d?.step||1,true)};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script>
+</body></html>
