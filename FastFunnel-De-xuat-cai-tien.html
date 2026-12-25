@@ -357,6 +357,8 @@ dt{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}dd{mar
 .ring:before,.ring:after{content:"";position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 14px),#000 calc(100% - 13px));mask:radial-gradient(closest-side,transparent calc(100% - 14px),#000 calc(100% - 13px))}
 .ring:before{background:var(--surface-300)}
 .ring:after{background:conic-gradient(var(--brand-yellow),var(--brand-orange),var(--brand-red) calc(var(--p)*1%),transparent 0)}
+.ring.sent:before,.ring.sent:after{display:none}.ring.sent{width:88px;height:88px;border-radius:50%;background:var(--success);color:#fff}.ring.sent .ic{width:44px;height:44px}
+#more{margin-top:var(--space-4);text-align:center}#more p{margin:var(--space-1) 0 var(--space-4)}#addId{width:100%;color:var(--action);box-shadow:inset 0 0 0 2px var(--action);font-weight:600}#addId:hover{background:var(--blue-100)}#tabs button:disabled{opacity:.45;cursor:not-allowed;background:none}
 .tasks{list-style:none;padding:0;margin:0;text-align:left;display:grid;gap:var(--space-3)}
 .tasks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:var(--space-3);align-items:start;margin:0;padding:0;color:var(--ink-muted)}
 .dot{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--surface-300);color:var(--ink-muted);font-size:13px;font-weight:700}.dot .ic{width:14px;height:14px;stroke-width:3}
@@ -404,7 +406,7 @@ dt{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}dd{mar
  #case button{font-size:13px;padding:0 2px}
  .sum dl{grid-template-columns:1fr 1fr}.offer dl{gap:var(--space-2)}.pay-box .figure{font-size:34px;line-height:42px}.pay-box dl dt{font-size:14px}.pay-box dl dd{font-size:15px}.offer dd{font-size:15px}
 }
-@media screen and (max-width:340px){.pay-box .figure{font-size:30px;padding-left:0;padding-right:0}.calc-row label{white-space:normal}.offer dl{grid-template-columns:1fr}.offer .figure{font-size:24px}}
+@media screen and (max-width:340px){#tabs button[aria-pressed=true] i{display:none}#tabs button[aria-pressed=true]{font-size:13px}.sum #edit{position:static;justify-self:start}.pay-box .figure{font-size:30px;padding-left:0;padding-right:0}.calc-row label{white-space:normal}.offer dl{grid-template-columns:1fr}.offer .figure{font-size:24px}}
 .site i{font-style:normal}
 @media(prefers-reduced-motion:reduce){.view,.sms{animation:none}.cta:hover:not(:disabled){transform:none}}
 @media print{.js .demo{display:none}}
@@ -446,9 +448,9 @@ dt{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}dd{mar
 <div class="view" data-view="2" hidden>
 <ol class="steps3" data-at="0"></ol>
 <div class="duo"><form class="card" id="info" novalidate>
-<h3 tabindex="-1">Tìm gói vay phù hợp</h3><p class="muted">Nhập số điện thoại để nhận mã xác thực và xem gói vay.</p>
+<h3 tabindex="-1">Tìm gói vay phù hợp</h3><p class="muted">Nhập số điện thoại để nhận mã xác thực.</p>
 <div class="field" data-field="phone"><label for="phone">Số điện thoại</label><div class="field-box"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></svg><input id="phone" type="tel" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Ví dụ 0900 000 000" aria-describedby="phoneErr"></div><p class="err" id="phoneErr" hidden></p></div>
-<div class="field" data-field="cccd"><label for="cccd">Số CCCD <span>(không bắt buộc)</span></label><div class="field-box"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 19a4 4 0 0 0-8 0" /> <path d="M16 10h2" /> <path d="M16 14h2" /> <circle cx="9" cy="12" r="3" /> <rect x="2" y="5" width="20" height="14" rx="2" /></svg><input id="cccd" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="12 chữ số" aria-describedby="cccdHint cccdErr"></div><p class="small hint" id="cccdHint">Dùng để tra cứu ưu đãi dành riêng cho bạn.</p><p class="err" id="cccdErr" hidden></p></div>
+<div class="field" data-field="cccd"><label for="cccd">Số CCCD <span>(không bắt buộc)</span></label><div class="field-box"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 19a4 4 0 0 0-8 0" /> <path d="M16 10h2" /> <path d="M16 14h2" /> <circle cx="9" cy="12" r="3" /> <rect x="2" y="5" width="20" height="14" rx="2" /></svg><input id="cccd" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="12 chữ số" aria-describedby="cccdHint cccdErr"></div><p class="small hint" id="cccdHint">Nhập để xem gói vay ngay. Nếu bỏ trống, nhân viên tư vấn sẽ gọi cho bạn.</p><p class="err" id="cccdErr" hidden></p></div>
 <div class="field" data-field="income"><label for="income">Thu nhập hằng tháng <span>(không bắt buộc)</span></label><div class="field-box"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg><input id="income" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Ví dụ 12.000.000" aria-describedby="incomeHint"><span>VNĐ</span></div><p class="small hint" id="incomeHint">Dùng để gợi ý khoản góp vừa sức với bạn.</p></div>
 <div data-field="agree"><label class="check"><input type="checkbox" id="agree" aria-describedby="agreeErr"><span>Tôi đồng ý để HD SAISON xử lý dữ liệu cá nhân ở trên nhằm tìm gói vay và liên hệ tư vấn.</span></label><p class="err" id="agreeErr" hidden style="margin:-8px 0 12px"></p></div>
 <button class="cta wide-btn">Tìm gói vay</button>
@@ -469,10 +471,11 @@ dt{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}dd{mar
 
 <div class="view" data-view="4" hidden>
 <ol class="steps3" data-at="2"></ol>
-<div class="card solo wait"><h3 tabindex="-1">Đang tìm gói vay tốt nhất cho bạn</h3><p class="muted" style="margin-bottom:0">Vui lòng không đóng trình duyệt.</p>
-<div class="ring" id="ring" role="timer" aria-label="Thời gian chờ tối đa 3 phút"><span class="figure" id="clock">03:00</span></div>
-<ul class="tasks" id="tasks" aria-live="polite"><li><span class="dot"></span><span>Xác thực số điện thoại</span></li><li><span class="dot"></span><span id="lookup"></span></li><li><span class="dot"></span><span>Chia gói theo số tiền bạn cần</span></li></ul>
-<p class="small" style="margin-top:16px">Demo chạy nhanh: 3 phút chờ rút còn 6 giây.</p></div></div>
+<div class="card solo wait"><h3 tabindex="-1" id="waitTitle"></h3><p class="muted" id="waitText" aria-live="polite" style="margin-bottom:0"></p>
+<div class="ring" id="ring" role="timer"><span class="figure" id="clock">03:00</span></div>
+<ul class="tasks" id="tasks" aria-live="polite"></ul>
+<p class="small" id="waitNote" style="margin-top:16px"></p></div>
+<div class="card solo" id="more" hidden><h4>Muốn xem gói vay ngay?</h4><p class="muted">Nhập thêm số CCCD để tra cứu. Bạn không cần xác thực lại số điện thoại.</p><button type="button" id="addId">Nhập CCCD</button></div></div>
 
 <div class="view" data-view="5" hidden>
 <h3 tabindex="-1" id="offerTitle"></h3><p class="muted" id="found"></p>
@@ -629,7 +632,7 @@ const DEMO={
  amount:{min:5e6,max:100e6,step:1e6,value:40e6},
  term:{min:6,max:36,step:1,value:24},
  perks:['Khoản vay nhanh {min} – {max} triệu đồng','Thủ tục vay dễ, chỉ cần CCCD','Lãi suất từ {rate}%/tháng','Nhận tiền 10 phút'],   // {min}, {max} lấy theo amount; {rate} là lãi suất std chia 12
- waitShown:180,waitReal:6,otpWait:180,code:'482913',
+ waitShown:180,waitReal:6,sendReal:3,otpWait:180,code:'482913',
  limit:{vip:100e6,std:70e6,low:15e6},   // hạn mức tra cứu được: có VIP, không VIP, chưa đạt mức vay
  full:{name:'Khoản vay tiền mặt tối đa',rate:9.96},   // lãi suất phẳng, %/năm
  std:{name:'Gói vay tiêu chuẩn',upto:' đến',rate:9.96,part:.7},   // bằng mức khách cần; khi khách cần bằng hoặc hơn hạn mức thì lấy 70% hạn mức
@@ -665,7 +668,13 @@ $('#terms').textContent=`Tạm tính theo lãi suất phẳng ${nf.format(DEMO.s
 
 $$('[data-perk]').forEach(e=>e.textContent=DEMO.perks[e.dataset.perk].replace('{min}',DEMO.amount.min/1e6).replace('{max}',DEMO.amount.max/1e6).replace('{rate}',nf.format(Math.round(DEMO.std.rate/12*100)/100)));
 
-$$('.steps3').forEach(ol=>{const at=+ol.dataset.at;ol.innerHTML=['Nhập thông tin','Xác thực','Nhận kết quả'].map((n,i)=>`<li class="${i<at?'ok':i===at?'on':''}"${i===at?' aria-current="step"':''}><i>${i<at?TICK:i+1}</i>${n}</li>`).join('')});
+/* Không có CCCD thì không tra cứu được gói: chuyển thông tin cho DSO, không có màn 5 */
+const lead=()=>!rules.phone()&&digits($('#cccd').value).length!==12;
+function steps(done){
+ const names=['Nhập thông tin','Xác thực',lead()?'Gửi tư vấn':'Nhận kết quả'];
+ $$('.steps3').forEach(ol=>{const at=+ol.dataset.at+(done&&ol.dataset.at==='2'?1:0);ol.innerHTML=names.map((n,i)=>`<li class="${i<at?'ok':i===at?'on':''}"${i===at?' aria-current="step"':''}><i>${i<at?TICK:i+1}</i>${n}</li>`).join('')});
+ const [,,,t4,t5]=$$('#tabs button');t5.disabled=lead();t4.lastChild.textContent=lead()?'Gửi tư vấn':'Chờ kết quả';t4.setAttribute('aria-label','4. '+t4.lastChild.textContent)
+}
 
 /* ----- Kiểm tra biểu mẫu ----- */
 const rules={
@@ -678,11 +687,11 @@ function say(k,msg){
  e.hidden=!msg;e.innerHTML=msg?WARN+'<span></span>':'';if(msg)e.lastChild.textContent=msg
 }
 for(const k of ['phone','cccd']){const f=$('#'+k);
- f.oninput=()=>{const v=digits(f.value).slice(0,k==='phone'?10:12);f.value=k==='phone'?v.replace(/^(\d{4})(\d{1,3})?(\d{1,3})?$/,(m,a,b,c)=>[a,b,c].filter(Boolean).join(' ')):v;if(f.getAttribute('aria-invalid')==='true')say(k,rules[k]())};
+ f.oninput=()=>{const v=digits(f.value).slice(0,k==='phone'?10:12);f.value=k==='phone'?v.replace(/^(\d{4})(\d{1,3})?(\d{1,3})?$/,(m,a,b,c)=>[a,b,c].filter(Boolean).join(' ')):v;if(f.getAttribute('aria-invalid')==='true')say(k,rules[k]());steps()};
  f.onblur=()=>{if(f.value)say(k,rules[k]())}}
 $('#income').oninput=e=>{const v=digits(e.target.value).slice(0,11);e.target.value=v?vnd(+v):''};
 $('#agree').onchange=()=>say('agree','');
-function fill(){$('#phone').value=DEMO.sample.phone.replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3');$('#cccd').value=DEMO.sample.cccd;$('#income').value=vnd(+DEMO.sample.income);$('#agree').checked=true;Object.keys(rules).forEach(k=>say(k,''))}
+function fill(){$('#phone').value=DEMO.sample.phone.replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3');$('#cccd').value=DEMO.sample.cccd;$('#income').value=vnd(+DEMO.sample.income);$('#agree').checked=true;Object.keys(rules).forEach(k=>say(k,''));steps()}
 $('#fill').onclick=fill;
 $('#info').onsubmit=e=>{e.preventDefault();const bad=Object.keys(rules).filter(k=>{const m=rules[k]();say(k,m);return m});if(bad.length)$('#'+bad[0]).focus();else show(s.checked===digits($('#phone').value)?4:3)};
 
@@ -702,17 +711,28 @@ $('#verify').onsubmit=e=>{e.preventDefault();if($('#confirm').disabled)return;if
 
 /* ----- Chờ kết quả ----- */
 function wait(){
- const t0=Date.now(),li=[...$('#tasks').children];let done=-1;
- $('#lookup').textContent=s.vip?'Tra cứu hạn mức và ưu đãi theo CCCD':'Tra cứu hạn mức vay';
+ const t0=Date.now(),L=lead(),ring=$('#ring'),need=`${vnd(s.amount)}\u00a0đ trong ${s.term}\u00a0tháng`;let done=-1;
+ $('#waitTitle').textContent=L?'Đang gửi thông tin của bạn':'Đang tìm gói vay tốt nhất cho bạn';
+ $('#waitText').textContent='Vui lòng không đóng trình duyệt.';
+ $('#waitNote').textContent=L?'Ghi chú demo: chưa có CCCD nên không tra cứu gói. Thông tin chuyển cho DSO tự xử lý.':'Demo chạy nhanh: 3 phút chờ rút còn 6 giây.';
+ $('#tasks').innerHTML=(L?['Xác thực số điện thoại',`Ghi nhận khoản vay ${vnd(s.amount)}\u00a0đ`,'Chuyển thông tin đến nhân viên tư vấn']:['Xác thực số điện thoại','Tra cứu hạn mức và ưu đãi theo CCCD','Chia gói theo số tiền bạn cần']).map(t=>`<li><span class="dot"></span><span>${t}</span></li>`).join('');
+ ring.classList.remove('sent');ring.innerHTML='<span class="figure" id="clock"></span>';ring.setAttribute('role',L?'img':'timer');ring.setAttribute('aria-label',L?'Đang gửi thông tin':'Thời gian chờ tối đa 3 phút');$('#more').hidden=true;
+ const li=[...$('#tasks').children];
  const run=()=>{
-  const p=Math.min(1,(Date.now()-t0)/1000/DEMO.waitReal);
-  $('#clock').textContent=mmss(Math.ceil(DEMO.waitShown*(1-p)));$('#ring').style.setProperty('--p',100-p*100);
+  const p=Math.min(1,(Date.now()-t0)/1000/(L?DEMO.sendReal:DEMO.waitReal));
+  $('#clock').textContent=L?Math.round(p*100)+'%':mmss(Math.ceil(DEMO.waitShown*(1-p)));ring.style.setProperty('--p',L?p*100:100-p*100);
   const n=p>=1?3:p>.6?2:p>.12?1:0;
   if(n!==done){done=n;li.forEach((e,i)=>{e.classList.toggle('ok',i<n);e.firstChild.innerHTML=i<n?TICK:i+1})}
-  if(p>=1){clearInterval(timer);timer=setTimeout(()=>show(5),500)}
+  if(p>=1){clearInterval(timer);timer=setTimeout(()=>L?sent(need):show(5),500)}
  };
  run();timer=setInterval(run,50)
 }
+function sent(need){
+ steps(true);$('#waitTitle').textContent='HD SAISON đã nhận thông tin';
+ $('#waitText').textContent=`Nhân viên tư vấn sẽ gọi số ${$('[data-out="masked"]').textContent.replace(/ /g,'\u00a0')} để tìm gói phù hợp với nhu cầu vay ${need}.`;
+ $('#ring').classList.add('sent');$('#ring').innerHTML=TICK;$('#ring').setAttribute('aria-label','Đã gửi');$('#more').hidden=false
+}
+$('#addId').onclick=()=>{show(2);$('#cccd').focus()};
 
 /* ----- Gói vay ----- */
 /* Bài toán chia gói, đi từ số tiền khách cần (need):
@@ -729,10 +749,10 @@ function plans(){
  const list=[[full,max],[std,mid],[small,even(mid*small.part)]].filter(([,v],i,l)=>!i||v<l[i-1][1]).map(([o,amount])=>{
   let term=s.term;while(term<T.max&&quote(amount,term,o.rate).monthly>room)term++;
   return{o,amount,term,...quote(amount,term,o.rate)}});
- return{why:need<=max?'':s.fail?'fail':max<cap?'income':'cap',income,room,max,cap,list}
+ return{why:need<=max?'':s.fail?'fail':max<cap?'income':'cap',income,max,list}
 }
 function offers(){
- const {why,income,room,max,cap,list}=plans(),need=s.amount,want=vnd(need)+' đ',id=digits($('#cccd').value).length===12,m=list.length;
+ const {why,income,max,list}=plans(),need=s.amount,want=vnd(need)+' đ',m=list.length;
  $('#offerTitle').textContent=!m?'Chưa có gói vừa với thu nhập':'Ưu đãi vay dành riêng cho bạn';
  $('#found').textContent={
   none:`Khoản vay nhỏ nhất ${vnd(DEMO.amount.min)} đ vẫn vượt mức góp ${DEMO.share}% thu nhập.`,
@@ -748,7 +768,6 @@ function offers(){
   return `<label class="card offer"><input type="radio" name="offer" value="${p.o.name}, ${vnd(p.amount)} đ trong ${p.term} tháng"${i===pick?' checked':''}><span class="top">${p.o.name}${p.o.upto||''}</span><span class="figure">${vnd(p.amount)} <small>VNĐ</small></span><dl><div><dt>Kỳ hạn</dt><dd>${p.term} tháng</dd></div><div><dt>Góp mỗi tháng</dt><dd>${vnd(p.monthly)} đ</dd></div><div><dt>Tổng tiền lãi</dt><dd>${vnd(p.interest)} đ</dd></div><div><dt>Lãi suất phẳng</dt><dd>${nf.format(p.o.rate)}%/năm</dd></div></dl></label>`}).join('');
  /* Giữ chân: chỉ gợi ý một việc khách có thể làm tiếp */
  const tip=!m?['Kiểm tra lại thu nhập đã nhập, hoặc gọi 1900 55 88 54 để được tư vấn.','Sửa thu nhập','income']
-  :!s.vip&&!id&&max===cap?[`Nhập CCCD để xem bạn có được hạn mức VIP đến ${vnd(DEMO.limit.vip)} đ không.`,'Nhập CCCD','cccd']
   :!income?['Nhập thu nhập để xem khoản góp vừa sức với bạn.','Nhập thu nhập','income']:null;
  $('#boost').hidden=!tip;if(tip){$('#boost p').textContent=tip[0];$('#boost button').textContent=tip[1];$('#boost button').onclick=()=>{show(2);$('#'+tip[2]).focus()}}
  $('#offerNote').hidden=$('#next5').hidden=!m;$('#stop').hidden=true
@@ -761,7 +780,8 @@ $('#go').onclick=()=>{const p=$('#stop');p.textContent=`Đã chọn ${$('[name=o
 function show(n,quiet){
  clearInterval(timer);clearTimeout(timer);
  if(n>2&&rules.phone())fill();
- s.step=n;s.vip=digits($('#cccd').value).length===12;s.fail=false;$('#caseRow').hidden=n!==5;
+ if(n===5&&lead())n=4;
+ s.step=n;s.vip=true;s.fail=false;steps();$('#caseRow').hidden=n!==5;
  const ph=digits($('#phone').value);out('masked',ph.slice(0,4)+' *** '+ph.slice(-3));
  $$('.view').forEach(v=>v.hidden=+v.dataset.view!==n);$('#frame').dataset.step=n;
  $$('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===n)));
