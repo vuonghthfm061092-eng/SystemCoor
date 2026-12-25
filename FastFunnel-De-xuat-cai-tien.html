@@ -621,10 +621,10 @@ select(0);active()
 const DEMO={
  amount:{min:5e6,max:100e6,step:1e6,value:40e6},
  term:{min:6,max:36,step:1,value:24},
- perks:['Khoản vay nhanh {min} – {max} triệu đồng','Thủ tục vay dễ, chỉ cần CCCD','Lãi suất từ 0,83%/tháng','Nhận tiền 10 phút'],   // {min}, {max} lấy theo amount
+ perks:['Khoản vay nhanh {min} – {max} triệu đồng','Thủ tục vay dễ, chỉ cần CCCD','Lãi suất từ {rate}%/tháng','Nhận tiền 10 phút'],   // {min}, {max} lấy theo amount; {rate} lấy theo std
  waitShown:180,waitReal:6,otpWait:180,code:'482913',
- vip:{name:'Gói VIP',max:100e6,rate:18},
- std:{name:'Gói tiêu chuẩn',max:70e6,rate:20},   // lãi suất phẳng, %/năm
+ vip:{name:'Gói VIP',max:100e6,rate:.83},
+ std:{name:'Gói tiêu chuẩn',max:70e6,rate:.83},   // lãi suất phẳng, %/tháng
  sample:{phone:'0900000000',cccd:'079099000000',income:'12000000'}
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -634,7 +634,7 @@ const WARN='<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" s
 const s={step:1,amount:DEMO.amount.value,term:DEMO.term.value,vip:false};
 let timer=0;
 
-const quote=(amount,term,rate)=>{const interest=amount*rate/1200*term,total=amount+interest;return{interest,total,monthly:total/term}};
+const quote=(amount,term,rate)=>{const interest=amount*rate/100*term,total=amount+interest;return{interest,total,monthly:total/term}};
 const out=(k,v)=>$$(`[data-out="${k}"]`).forEach(e=>e.textContent=v);
 function money(){
  const q=quote(s.amount,s.term,DEMO.std.rate);
@@ -651,10 +651,10 @@ for(const k of ['amount','term']){
  t.onblur=()=>{s[k]=clamp(+digits(t.value)||s[k]);setTimeout(money)};
  t.onkeydown=e=>{if(e.key==='Enter')t.blur()}
 }
-$('#terms').textContent=`Tạm tính theo lãi suất phẳng ${DEMO.std.rate}%/năm, chưa gồm các loại phí. Kết quả thực tế tùy hồ sơ.`;
+$('#terms').textContent=`Tạm tính theo lãi suất phẳng ${nf.format(DEMO.std.rate)}%/tháng, chưa gồm các loại phí. Kết quả thực tế tùy hồ sơ.`;
 
 $('#offerNote').textContent='Số tiền góp chưa gồm các loại phí.';
-$$('[data-perk]').forEach(e=>e.textContent=DEMO.perks[e.dataset.perk].replace('{min}',DEMO.amount.min/1e6).replace('{max}',DEMO.amount.max/1e6));
+$$('[data-perk]').forEach(e=>e.textContent=DEMO.perks[e.dataset.perk].replace('{min}',DEMO.amount.min/1e6).replace('{max}',DEMO.amount.max/1e6).replace('{rate}',nf.format(DEMO.std.rate)));
 
 $$('.steps3').forEach(ol=>{const at=+ol.dataset.at;ol.innerHTML=['Nhập thông tin','Xác thực','Nhận kết quả'].map((n,i)=>`<li class="${i<at?'ok':i===at?'on':''}"${i===at?' aria-current="step"':''}><i>${i<at?TICK:i+1}</i>${n}</li>`).join('')});
 
@@ -710,7 +710,7 @@ function offers(){
  const list=s.vip?[DEMO.vip,DEMO.std]:[DEMO.std];
  $('#found').textContent=s.vip?'Bạn đủ điều kiện nhận gói VIP. So sánh rồi chọn một gói.':'Bạn có thể đăng ký gói tiêu chuẩn. Nhập thêm CCCD ở bước trước để tra cứu ưu đãi riêng.';
  $('#offers').innerHTML=list.map((o,i)=>{const a=Math.min(s.amount,o.max),q=quote(a,s.term,o.rate);
-  return `<label class="card offer"><input type="radio" name="offer" value="${o.name}"${i?'':' checked'}><span class="top">${o.name}${o===DEMO.vip?'<span class="tag">Ưu đãi riêng</span>':''}</span><span class="figure"><small>đến</small> ${vnd(o.max)} <small>VNĐ</small></span><dl><div><dt>Số tiền vay</dt><dd>${vnd(a)} đ</dd></div><div><dt>Góp mỗi tháng</dt><dd>${vnd(q.monthly)} đ</dd></div><div><dt>Kỳ hạn</dt><dd>${s.term} tháng</dd></div><div><dt>Lãi suất phẳng</dt><dd>${o.rate}%/năm</dd></div></dl></label>`}).join('');
+  return `<label class="card offer"><input type="radio" name="offer" value="${o.name}"${i?'':' checked'}><span class="top">${o.name}${o===DEMO.vip?'<span class="tag">Ưu đãi riêng</span>':''}</span><span class="figure"><small>đến</small> ${vnd(o.max)} <small>VNĐ</small></span><dl><div><dt>Số tiền vay</dt><dd>${vnd(a)} đ</dd></div><div><dt>Góp mỗi tháng</dt><dd>${vnd(q.monthly)} đ</dd></div><div><dt>Kỳ hạn</dt><dd>${s.term} tháng</dd></div><div><dt>Lãi suất phẳng</dt><dd>${nf.format(o.rate)}%/tháng</dd></div></dl></label>`}).join('');
  $('#stop').hidden=true
 }
 $('#offers').onchange=()=>$('#stop').hidden=true;
