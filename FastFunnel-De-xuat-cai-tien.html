@@ -369,12 +369,9 @@ dt{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}dd{mar
 .offer:has(:checked){border-color:var(--action);box-shadow:inset 0 0 0 1px var(--action)}
 .offer:has(:focus-visible){outline:3px solid var(--link);outline-offset:3px}
 .offer input{position:absolute;top:24px;right:24px;width:24px;height:24px;margin:0;accent-color:var(--action);outline:0}
-.offer .tag{align-self:flex-start;margin-bottom:var(--space-3);padding:0 10px;border-radius:999px;background:var(--surface-300);color:var(--ink);font-size:13px;line-height:22px;font-weight:600}
 #caseRow:not([hidden]){display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);font-size:14px;font-weight:600;color:var(--ink-muted)}#case button[hidden]{display:none}
-.offer .tag.vip{background:var(--brand-yellow)}.offer .tag.fit{background:var(--action);color:var(--on-action)}
-.offer .note{display:block;margin:0 0 var(--space-4);font-size:15px;line-height:24px;color:var(--ink-muted)}
-.offer .top{display:block;font-weight:700}
-.offer .figure{color:var(--brand-blue);margin:var(--space-1) 0 var(--space-2);white-space:nowrap}
+.offer .top{display:block;padding-right:36px;font-weight:700}
+.offer .figure{color:var(--brand-blue);margin:var(--space-1) 0 var(--space-4);white-space:nowrap}
 .offer dl{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3) var(--space-4);margin:auto 0 0;padding-top:var(--space-4);border-top:1px solid var(--hairline)}
 #boost:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-6)}#boost button{flex:none;padding:0 var(--space-6);color:var(--action);box-shadow:inset 0 0 0 2px var(--action);font-weight:600}#boost button:hover{background:var(--blue-100)}
 .next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-6);align-items:center}
@@ -634,9 +631,9 @@ const DEMO={
  perks:['Khoản vay nhanh {min} – {max} triệu đồng','Thủ tục vay dễ, chỉ cần CCCD','Lãi suất từ {rate}%/tháng','Nhận tiền 10 phút'],   // {min}, {max} lấy theo amount; {rate} là lãi suất std chia 12
  waitShown:180,waitReal:6,otpWait:180,code:'482913',
  limit:{vip:100e6,std:70e6,low:15e6},   // hạn mức tra cứu được: có VIP, không VIP, chưa đạt mức vay
- full:{name:'Gói vay tiền mặt tối đa',rate:9.96},   // lãi suất phẳng, %/năm
- std:{name:'Gói vay tiêu chuẩn',rate:9.96,part:.7},   // bằng mức khách cần; khi khách cần bằng hoặc hơn hạn mức thì lấy 70% hạn mức
- small:{name:'Gói vay nhỏ',rate:9.96,part:.5},   // 50% gói tiêu chuẩn
+ full:{name:'Khoản vay tiền mặt tối đa',rate:9.96},   // lãi suất phẳng, %/năm
+ std:{name:'Gói vay tiêu chuẩn',upto:' đến',rate:9.96,part:.7},   // bằng mức khách cần; khi khách cần bằng hoặc hơn hạn mức thì lấy 70% hạn mức
+ small:{name:'Gói vay khoản nhỏ',upto:' đến',rate:9.96,part:.5},   // 50% gói tiêu chuẩn
  share:40,   // tiền góp tối đa, % thu nhập hằng tháng
  sample:{phone:'0900000000',cccd:'079099000000',income:'12000000'}
 };
@@ -748,11 +745,7 @@ function offers(){
  $('#offers').style.setProperty('--n',m||1);
  const pick=Math.max(0,list.findIndex(p=>p.amount===need));
  $('#offers').innerHTML=list.map((p,i)=>{
-  const {full,std}=DEMO,fit=p.amount===need;
-  const [tag,note]=p.o===full?[s.vip&&!s.fail?'Hạn mức VIP':'Cao nhất',fit?'Vừa đúng số tiền bạn cần.':p.amount>need?`Có thêm ${vnd(p.amount-need)} đ so với mức bạn cần.`:'Gần nhất với số tiền bạn cần.']
-   :p.o===std?[fit?'Đúng mức bạn cần':'Cân đối',fit?'Đủ cho kế hoạch của bạn.':'Vay vừa phải, nhẹ hơn gói tối đa.']
-   :['Nhẹ nhất','Cho khoản chi cần ngay trước mắt.'];
-  return `<label class="card offer"><input type="radio" name="offer" value="${p.o.name}, ${vnd(p.amount)} đ trong ${p.term} tháng"${i===pick?' checked':''}><span class="tag${fit?' fit':tag==='Hạn mức VIP'?' vip':''}">${tag}</span><span class="top">${p.o.name}</span><span class="figure">${vnd(p.amount)} <small>VNĐ</small></span><span class="note">${note}</span><dl><div><dt>Kỳ hạn</dt><dd>${p.term} tháng</dd></div><div><dt>Góp mỗi tháng</dt><dd>${vnd(p.monthly)} đ</dd></div><div><dt>Tổng tiền lãi</dt><dd>${vnd(p.interest)} đ</dd></div><div><dt>Lãi suất phẳng</dt><dd>${nf.format(p.o.rate)}%/năm</dd></div></dl></label>`}).join('');
+  return `<label class="card offer"><input type="radio" name="offer" value="${p.o.name}, ${vnd(p.amount)} đ trong ${p.term} tháng"${i===pick?' checked':''}><span class="top">${p.o.name}${p.o.upto||''}</span><span class="figure">${vnd(p.amount)} <small>VNĐ</small></span><dl><div><dt>Kỳ hạn</dt><dd>${p.term} tháng</dd></div><div><dt>Góp mỗi tháng</dt><dd>${vnd(p.monthly)} đ</dd></div><div><dt>Tổng tiền lãi</dt><dd>${vnd(p.interest)} đ</dd></div><div><dt>Lãi suất phẳng</dt><dd>${nf.format(p.o.rate)}%/năm</dd></div></dl></label>`}).join('');
  /* Giữ chân: chỉ gợi ý một việc khách có thể làm tiếp */
  const tip=!m?['Kiểm tra lại thu nhập đã nhập, hoặc gọi 1900 55 88 54 để được tư vấn.','Sửa thu nhập','income']
   :!s.vip&&!id&&max===cap?[`Nhập CCCD để xem bạn có được hạn mức VIP đến ${vnd(DEMO.limit.vip)} đ không.`,'Nhập CCCD','cccd']
