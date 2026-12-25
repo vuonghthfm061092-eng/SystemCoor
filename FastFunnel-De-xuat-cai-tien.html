@@ -736,13 +736,13 @@ function plans(){
 }
 function offers(){
  const {why,income,room,max,cap,list}=plans(),need=s.amount,want=vnd(need)+' đ',id=digits($('#cccd').value).length===12,m=list.length;
- $('#offerTitle').textContent=!m?'Chưa có gói vừa với thu nhập':why?`Bạn vẫn vay được đến ${vnd(max)} đ`:`Bạn vay được đến ${vnd(max)} đ`;
+ $('#offerTitle').textContent=!m?'Chưa có gói vừa với thu nhập':'Ưu đãi vay dành riêng cho bạn';
  $('#found').textContent={
   none:`Khoản vay nhỏ nhất ${vnd(DEMO.amount.min)} đ vẫn vượt mức góp ${DEMO.share}% thu nhập.`,
   fail:`Hiện chưa có gói cho mức ${want}. Bạn có thể bắt đầu với một trong các gói dưới đây.`,
-  income:`Mức này giúp bạn góp không quá ${DEMO.share}% thu nhập, thay vì ${want} như bạn cần.`,
-  cap:`Đây là hạn mức cao nhất khi chưa có ưu đãi VIP. Bạn đang cần ${want}.`,
-  '':`Đủ mức ${want} bạn cần. Chọn gói hợp với kế hoạch của bạn.`}[why];
+  income:`Hạn mức vừa với thu nhập của bạn là ${vnd(max)} đ, thấp hơn mức ${want} bạn cần.`,
+  cap:`Hạn mức cao nhất khi chưa có ưu đãi VIP là ${vnd(max)} đ, thấp hơn mức ${want} bạn cần.`,
+  '':''}[why];$('#found').hidden=!why;
  $('#offerNote').textContent='Số tiền góp chưa gồm các loại phí. Kết quả cuối cùng tùy hồ sơ.'+(list.some(p=>p.term>s.term)?` Có gói được kéo dài kỳ hạn để góp không quá ${DEMO.share}% thu nhập.`:'');
  $$('#case button').forEach((b,i)=>{b.hidden=i===2&&need<=DEMO.limit.low;b.setAttribute('aria-pressed',String(i===(s.fail?2:s.vip?0:1)))});
  $('#offers').style.setProperty('--n',m||1);
