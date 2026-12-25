@@ -737,23 +737,22 @@ function plans(){
 }
 function offers(){
  const {why,income,room,list}=plans(),m=list[0],want=vnd(s.amount)+' đ',id=digits($('#cccd').value).length===12;
- $('#offerTitle').textContent=!m?'Chưa có phương án vừa với thu nhập':m.amount<s.amount?`Bạn vẫn có thể vay ${vnd(m.amount)} đ`:'Phương án vay dành cho bạn';
+ $('#offerTitle').textContent=!m?'Chưa có phương án vừa với thu nhập':m.amount<s.amount?`Bạn vẫn có thể vay ${vnd(m.amount)} đ`:`Bạn có thể vay ${want}`;
  $('#found').textContent={
   none:`Khoản vay nhỏ nhất ${vnd(DEMO.amount.min)} đ vẫn vượt mức góp ${DEMO.share}% thu nhập.`,
   fail:`Hiện chưa có gói cho mức ${want}. Đây là phương án thay thế cho bạn.`,
   income:`Mức ${want} vượt khả năng góp. Để góp không quá ${DEMO.share}% thu nhập (${vnd(room)} đ mỗi tháng), khoản vay nên giảm còn mức này.`,
   cap:`Gói tiêu chuẩn cho vay cao nhất ${vnd(DEMO.std.max)} đ, thấp hơn mức ${want} bạn cần.`,
   term:`Giữ nguyên ${want} bạn cần. Kỳ hạn kéo dài thành ${m?.term} tháng để góp không quá ${DEMO.share}% thu nhập.`,
-  '':`Tính từ khoản vay ${want} trong ${s.term} tháng bạn cần.`}[why];
- $('#offerNote').textContent='Số tiền góp chưa gồm các loại phí.';
+  '':`Đủ số tiền bạn cần. ${m?.o.name} cho vay đến ${vnd(m?.o.max)} đ.`}[why];
+ $('#offerNote').textContent='Số tiền góp chưa gồm các loại phí. Kết quả cuối cùng tùy hồ sơ.';
  $$('#case button').forEach((b,i)=>{b.hidden=i===2&&s.amount<=DEMO.small.max;b.setAttribute('aria-pressed',String(i===(s.fail?2:s.vip?0:1)))});
  $('#offers').style.setProperty('--n',list.length||1);
  $('#offers').innerHTML=list.map((p,i)=>{
-  const less=vnd(Math.abs(p.monthly-m.monthly)),fee=vnd(Math.abs(p.interest-m.interest));
   const [name,note]={main:[why?'Phù hợp nhất lúc này':'Theo nhu cầu của bạn',{fail:'Mức cao nhất bạn vay được lúc này.',cap:'Mức cao nhất của gói tiêu chuẩn.',income:'Mức cao nhất vừa với thu nhập.',term:'Đủ số tiền bạn cần, góp vừa sức.'}[why]||'Đúng số tiền và kỳ hạn bạn chọn.'],
-   light:['Góp nhẹ hơn',`Mỗi tháng nhẹ hơn ${less} đ, tổng tiền lãi thêm ${fee} đ.`],
-   cheap:['Trả ít lãi hơn',`Bớt ${fee} đ tiền lãi, mỗi tháng góp thêm ${less} đ.`]}[p.kind];
-  return `<label class="card offer"><input type="radio" name="offer" value="${p.o.name}, ${vnd(p.amount)} đ trong ${p.term} tháng"${i?'':' checked'}><span class="tag${p.o===DEMO.vip?' vip':''}">${p.o.name}</span><span class="top">${name}</span><span class="figure">${vnd(p.monthly)} <small>đ/tháng</small></span><span class="note">${note}</span><dl><div><dt>Số tiền vay</dt><dd>${vnd(p.amount)} đ</dd></div><div><dt>Kỳ hạn</dt><dd>${p.term} tháng</dd></div><div><dt>Tổng tiền lãi</dt><dd>${vnd(p.interest)} đ</dd></div><div><dt>Lãi suất phẳng</dt><dd>${nf.format(p.o.rate)}%/năm</dd></div></dl></label>`}).join('');
+   light:['Góp nhẹ hơn','Kỳ hạn dài hơn để góp ít hơn mỗi tháng.'],
+   cheap:['Trả ít lãi hơn','Kỳ hạn ngắn hơn để giảm tổng tiền lãi.']}[p.kind];
+  return `<label class="card offer"><input type="radio" name="offer" value="${p.o.name}, ${vnd(p.amount)} đ trong ${p.term} tháng"${i?'':' checked'}><span class="tag${p.o===DEMO.vip?' vip':''}">${p.o.name}</span><span class="top">${name}</span><span class="figure">${vnd(p.amount)} <small>VNĐ</small></span><span class="note">${note}</span><dl><div><dt>Kỳ hạn</dt><dd>${p.term} tháng</dd></div><div><dt>Góp mỗi tháng</dt><dd>${vnd(p.monthly)} đ</dd></div><div><dt>Tổng tiền lãi</dt><dd>${vnd(p.interest)} đ</dd></div><div><dt>Lãi suất phẳng</dt><dd>${nf.format(p.o.rate)}%/năm</dd></div></dl></label>`}).join('');
  /* Giữ chân: chỉ gợi ý một việc khách có thể làm tiếp */
  const tip=!m?['Kiểm tra lại thu nhập đã nhập, hoặc gọi 1900 55 88 54 để được tư vấn.','Sửa thu nhập','income']
   :!s.vip&&!id?[`Nhập CCCD để xem bạn có được gói VIP đến ${vnd(DEMO.vip.max)} đ không.`,'Nhập CCCD','cccd']
