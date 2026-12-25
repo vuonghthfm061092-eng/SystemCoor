@@ -371,7 +371,7 @@ dt{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}dd{mar
 .offer input{position:absolute;top:24px;right:24px;width:24px;height:24px;margin:0;accent-color:var(--action);outline:0}
 .offer .tag{align-self:flex-start;margin-bottom:var(--space-3);padding:0 10px;border-radius:999px;background:var(--surface-300);color:var(--ink);font-size:13px;line-height:22px;font-weight:600}
 #caseRow:not([hidden]){display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);font-size:14px;font-weight:600;color:var(--ink-muted)}#case button[hidden]{display:none}
-.offer .tag.vip{background:var(--brand-yellow)}
+.offer .tag.vip{background:var(--brand-yellow)}.offer .tag.fit{background:var(--action);color:var(--on-action)}
 .offer .note{display:block;margin:0 0 var(--space-4);font-size:15px;line-height:24px;color:var(--ink-muted)}
 .offer .top{display:block;font-weight:700}
 .offer .figure{color:var(--brand-blue);margin:var(--space-1) 0 var(--space-2);white-space:nowrap}
@@ -427,7 +427,7 @@ dt{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}dd{mar
 <div class="demo wrap" id="demobox">
 <div class="demo-head"><div><h2>Demo thao tác</h2><p>Số liệu minh họa. Trang không lưu và không gửi thông tin bạn nhập.</p></div><button id="again">Làm lại</button></div>
 <div class="switch" id="tabs" role="group" aria-label="Chuyển nhanh đến màn hình"><button aria-label="1. Ước tính khoản vay"><i>1</i><span>Ước tính</span></button><button aria-label="2. Nhập thông tin"><i>2</i><span>Nhập thông tin</span></button><button aria-label="3. Nhập OTP"><i>3</i><span>Nhập OTP</span></button><button aria-label="4. Chờ kết quả"><i>4</i><span>Chờ kết quả</span></button><button aria-label="5. Gói vay"><i>5</i><span>Gói vay</span></button></div>
-<div id="caseRow" hidden><span>Tình huống</span><div class="switch" id="case" role="group" aria-label="Chọn tình huống kết quả"><button>Có VIP</button><button>Tiêu chuẩn</button><button>Chưa đạt mức vay</button></div></div>
+<div id="caseRow" hidden><span>Tình huống</span><div class="switch" id="case" role="group" aria-label="Chọn tình huống kết quả"><button>Có VIP</button><button>Không VIP</button><button>Chưa đạt mức vay</button></div></div>
 <div class="frame" id="frame" data-step="1">
 <ul class="perks" aria-label="Lợi ích khi vay tại HD SAISON"><li><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /><path d="m2 16 6 6" /><circle cx="16" cy="9" r="2.9" /><circle cx="6" cy="5" r="3" /></svg><span data-perk="0"></span></li><li><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 19a4 4 0 0 0-8 0" /><path d="M16 10h2" /><path d="M16 14h2" /><circle cx="9" cy="12" r="3" /><rect x="2" y="5" width="20" height="14" rx="2" /></svg><span data-perk="1"></span></li><li><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /><path d="m15 9-6 6" /><path d="M9 9h.01" /><path d="M15 15h.01" /></svg><span data-perk="2"></span></li><li><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg><span data-perk="3"></span></li></ul>
 <div class="site"><img id="demologo" alt="HD SAISON"><span><i>Gọi tổng đài </i><b>1900 55 88 54</b></span></div>
@@ -474,12 +474,12 @@ dt{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}dd{mar
 <ol class="steps3" data-at="2"></ol>
 <div class="card solo wait"><h3 tabindex="-1">Đang tìm gói vay tốt nhất cho bạn</h3><p class="muted" style="margin-bottom:0">Vui lòng không đóng trình duyệt.</p>
 <div class="ring" id="ring" role="timer" aria-label="Thời gian chờ tối đa 3 phút"><span class="figure" id="clock">03:00</span></div>
-<ul class="tasks" id="tasks" aria-live="polite"><li><span class="dot"></span><span>Xác thực số điện thoại</span></li><li><span class="dot"></span><span id="lookup"></span></li><li><span class="dot"></span><span>Tính số tiền góp cho từng gói</span></li></ul>
+<ul class="tasks" id="tasks" aria-live="polite"><li><span class="dot"></span><span>Xác thực số điện thoại</span></li><li><span class="dot"></span><span id="lookup"></span></li><li><span class="dot"></span><span>Chia gói theo số tiền bạn cần</span></li></ul>
 <p class="small" style="margin-top:16px">Demo chạy nhanh: 3 phút chờ rút còn 6 giây.</p></div></div>
 
 <div class="view" data-view="5" hidden>
 <h3 tabindex="-1" id="offerTitle"></h3><p class="muted" id="found"></p>
-<div class="offers" id="offers" role="radiogroup" aria-label="Chọn phương án vay"></div>
+<div class="offers" id="offers" role="radiogroup" aria-label="Chọn gói vay"></div>
 <p class="small" id="offerNote" style="margin:-12px 0 24px"></p>
 <div class="card" id="boost" hidden><p></p><button type="button"></button></div>
 <div class="card next" id="next5"><div><h4>Làm sao để nhận tiền</h4><ul class="tasks"><li class="ok"><span class="dot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span><span>Kiểm tra miễn phí và nhận hạn mức vay</span></li><li><span class="dot">2</span><span>Hoàn thành hồ sơ và eKYC trên HPO</span></li><li><span class="dot">3</span><span>Ký hợp đồng và nhận tiền</span></li></ul></div>
@@ -633,9 +633,10 @@ const DEMO={
  term:{min:6,max:36,step:1,value:24},
  perks:['Khoản vay nhanh {min} – {max} triệu đồng','Thủ tục vay dễ, chỉ cần CCCD','Lãi suất từ {rate}%/tháng','Nhận tiền 10 phút'],   // {min}, {max} lấy theo amount; {rate} là lãi suất std chia 12
  waitShown:180,waitReal:6,otpWait:180,code:'482913',
- vip:{name:'Gói VIP',max:100e6,rate:9.96},
- std:{name:'Gói tiêu chuẩn',max:70e6,rate:9.96},   // lãi suất phẳng, %/năm
- small:{name:'Gói chi tiêu',max:15e6,rate:9.96,maxTerm:12},
+ limit:{vip:100e6,std:70e6,low:15e6},   // hạn mức tra cứu được: có VIP, không VIP, chưa đạt mức vay
+ full:{name:'Gói vay tiền mặt tối đa',rate:9.96},   // lãi suất phẳng, %/năm
+ std:{name:'Gói vay tiêu chuẩn',rate:9.96,part:.7},   // bằng mức khách cần; khi khách cần bằng hoặc hơn hạn mức thì lấy 70% hạn mức
+ small:{name:'Gói vay nhỏ',rate:9.96,part:.5},   // 50% gói tiêu chuẩn
  share:40,   // tiền góp tối đa, % thu nhập hằng tháng
  sample:{phone:'0900000000',cccd:'079099000000',income:'12000000'}
 };
@@ -705,7 +706,7 @@ $('#verify').onsubmit=e=>{e.preventDefault();if($('#confirm').disabled)return;if
 /* ----- Chờ kết quả ----- */
 function wait(){
  const t0=Date.now(),li=[...$('#tasks').children];let done=-1;
- $('#lookup').textContent=s.vip?'Tra cứu ưu đãi theo số CCCD':'Tìm gói tiêu chuẩn';
+ $('#lookup').textContent=s.vip?'Tra cứu hạn mức và ưu đãi theo CCCD':'Tra cứu hạn mức vay';
  const run=()=>{
   const p=Math.min(1,(Date.now()-t0)/1000/DEMO.waitReal);
   $('#clock').textContent=mmss(Math.ceil(DEMO.waitShown*(1-p)));$('#ring').style.setProperty('--p',100-p*100);
@@ -717,45 +718,44 @@ function wait(){
 }
 
 /* ----- Gói vay ----- */
-/* Đi từ số tiền, kỳ hạn và thu nhập khách nhập:
-   1. Giữ đúng nhu cầu nếu tiền góp không quá DEMO.share % thu nhập.
-   2. Vượt mức đó thì kéo dài kỳ hạn trước, vẫn vượt mới giảm số tiền.
-   3. Kèm phương án góp nhẹ hơn (dài hơn 12 tháng) và ít lãi hơn (ngắn hơn 12 tháng). */
+/* Bài toán chia gói, đi từ số tiền khách cần (need):
+   1. Hạn mức = mức tra cứu được, giảm xuống nếu tiền góp vượt DEMO.share % thu nhập dù đã kéo dài kỳ hạn tối đa.
+   2. Tối đa = hạn mức. Tiêu chuẩn = need, hoặc một phần hạn mức khi need chạm hạn mức. Nhỏ = một phần gói tiêu chuẩn.
+   3. Mỗi gói giữ kỳ hạn khách chọn, chỉ kéo dài khi tiền góp vượt sức. */
+const even=v=>{const k=v>=20e6?5e6:1e6;return Math.max(DEMO.amount.min,Math.floor(v/k)*k)};
 function plans(){
- const {amount:A,term:T,small,vip,std}=DEMO,cap=s.fail?small.max:s.vip?vip.max:std.max,longest=s.fail?small.maxTerm:T.max;
+ const {amount:A,term:T,limit,full,std,small}=DEMO,need=s.amount,cap=s.fail?limit.low:s.vip?limit.vip:limit.std;
  const income=+digits($('#income').value),room=income?income*DEMO.share/100:Infinity;
- const make=(kind,amount,term)=>{const o=amount<=small.max&&term<=small.maxTerm?small:s.vip?vip:std;return{kind,o,amount,term,...quote(amount,term,o.rate)}};
- const top=Math.min(s.amount,cap),start=Math.min(s.term,longest);let amount=top,term=start;
- while(term<longest&&make('',amount,term).monthly>room)term++;
- while(amount>=A.min&&make('',amount,term).monthly>room)amount-=A.step;
- const why=amount<A.min?'none':s.fail?'fail':amount<top?'income':top<s.amount?'cap':term>start?'term':'';
- if(why==='none')return{why,income,list:[]};
- const list=[make('main',amount,term)];
- if(term<longest)list.push(make('light',amount,Math.min(term+12,longest)));
- if(term>T.min){const p=make('cheap',amount,Math.max(term-12,T.min));if(p.monthly<=room)list.push(p)}
- return{why,income,room,list}
+ let max=cap;while(max>=A.min&&quote(max,T.max,full.rate).monthly>room)max-=A.step;
+ if(max<A.min)return{why:'none',income,list:[]};
+ const mid=need<max?need:even(max*std.part);
+ const list=[[full,max],[std,mid],[small,even(mid*small.part)]].filter(([,v],i,l)=>!i||v<l[i-1][1]).map(([o,amount])=>{
+  let term=s.term;while(term<T.max&&quote(amount,term,o.rate).monthly>room)term++;
+  return{o,amount,term,...quote(amount,term,o.rate)}});
+ return{why:need<=max?'':s.fail?'fail':max<cap?'income':'cap',income,room,max,cap,list}
 }
 function offers(){
- const {why,income,room,list}=plans(),m=list[0],want=vnd(s.amount)+' đ',id=digits($('#cccd').value).length===12;
- $('#offerTitle').textContent=!m?'Chưa có phương án vừa với thu nhập':m.amount<s.amount?`Bạn vẫn có thể vay ${vnd(m.amount)} đ`:`Bạn có thể vay ${want}`;
+ const {why,income,room,max,cap,list}=plans(),need=s.amount,want=vnd(need)+' đ',id=digits($('#cccd').value).length===12,m=list.length;
+ $('#offerTitle').textContent=!m?'Chưa có gói vừa với thu nhập':why?`Bạn vẫn vay được đến ${vnd(max)} đ`:`Bạn vay được đến ${vnd(max)} đ`;
  $('#found').textContent={
   none:`Khoản vay nhỏ nhất ${vnd(DEMO.amount.min)} đ vẫn vượt mức góp ${DEMO.share}% thu nhập.`,
-  fail:`Hiện chưa có gói cho mức ${want}. Đây là phương án thay thế cho bạn.`,
-  income:`Mức ${want} vượt khả năng góp. Để góp không quá ${DEMO.share}% thu nhập (${vnd(room)} đ mỗi tháng), khoản vay nên giảm còn mức này.`,
-  cap:`Gói tiêu chuẩn cho vay cao nhất ${vnd(DEMO.std.max)} đ, thấp hơn mức ${want} bạn cần.`,
-  term:`Giữ nguyên ${want} bạn cần. Kỳ hạn kéo dài thành ${m?.term} tháng để góp không quá ${DEMO.share}% thu nhập.`,
-  '':`Đủ số tiền bạn cần. ${m?.o.name} cho vay đến ${vnd(m?.o.max)} đ.`}[why];
- $('#offerNote').textContent='Số tiền góp chưa gồm các loại phí. Kết quả cuối cùng tùy hồ sơ.';
- $$('#case button').forEach((b,i)=>{b.hidden=i===2&&s.amount<=DEMO.small.max;b.setAttribute('aria-pressed',String(i===(s.fail?2:s.vip?0:1)))});
- $('#offers').style.setProperty('--n',list.length||1);
+  fail:`Hiện chưa có gói cho mức ${want}. Bạn có thể bắt đầu với một trong các gói dưới đây.`,
+  income:`Mức này giúp bạn góp không quá ${DEMO.share}% thu nhập, thay vì ${want} như bạn cần.`,
+  cap:`Đây là hạn mức cao nhất khi chưa có ưu đãi VIP. Bạn đang cần ${want}.`,
+  '':`Đủ mức ${want} bạn cần. Chọn gói hợp với kế hoạch của bạn.`}[why];
+ $('#offerNote').textContent='Số tiền góp chưa gồm các loại phí. Kết quả cuối cùng tùy hồ sơ.'+(list.some(p=>p.term>s.term)?` Có gói được kéo dài kỳ hạn để góp không quá ${DEMO.share}% thu nhập.`:'');
+ $$('#case button').forEach((b,i)=>{b.hidden=i===2&&need<=DEMO.limit.low;b.setAttribute('aria-pressed',String(i===(s.fail?2:s.vip?0:1)))});
+ $('#offers').style.setProperty('--n',m||1);
+ const pick=Math.max(0,list.findIndex(p=>p.amount===need));
  $('#offers').innerHTML=list.map((p,i)=>{
-  const [name,note]={main:[why?'Phù hợp nhất lúc này':'Theo nhu cầu của bạn',{fail:'Mức cao nhất bạn vay được lúc này.',cap:'Mức cao nhất của gói tiêu chuẩn.',income:'Mức cao nhất vừa với thu nhập.',term:'Đủ số tiền bạn cần, góp vừa sức.'}[why]||'Đúng số tiền và kỳ hạn bạn chọn.'],
-   light:['Góp nhẹ hơn','Kỳ hạn dài hơn để góp ít hơn mỗi tháng.'],
-   cheap:['Trả ít lãi hơn','Kỳ hạn ngắn hơn để giảm tổng tiền lãi.']}[p.kind];
-  return `<label class="card offer"><input type="radio" name="offer" value="${p.o.name}, ${vnd(p.amount)} đ trong ${p.term} tháng"${i?'':' checked'}><span class="tag${p.o===DEMO.vip?' vip':''}">${p.o.name}</span><span class="top">${name}</span><span class="figure">${vnd(p.amount)} <small>VNĐ</small></span><span class="note">${note}</span><dl><div><dt>Kỳ hạn</dt><dd>${p.term} tháng</dd></div><div><dt>Góp mỗi tháng</dt><dd>${vnd(p.monthly)} đ</dd></div><div><dt>Tổng tiền lãi</dt><dd>${vnd(p.interest)} đ</dd></div><div><dt>Lãi suất phẳng</dt><dd>${nf.format(p.o.rate)}%/năm</dd></div></dl></label>`}).join('');
+  const {full,std}=DEMO,fit=p.amount===need;
+  const [tag,note]=p.o===full?[s.vip&&!s.fail?'Hạn mức VIP':'Cao nhất',fit?'Vừa đúng số tiền bạn cần.':p.amount>need?`Có thêm ${vnd(p.amount-need)} đ so với mức bạn cần.`:'Gần nhất với số tiền bạn cần.']
+   :p.o===std?[fit?'Đúng mức bạn cần':'Cân đối',fit?'Đủ cho kế hoạch của bạn.':'Vay vừa phải, nhẹ hơn gói tối đa.']
+   :['Nhẹ nhất','Cho khoản chi cần ngay trước mắt.'];
+  return `<label class="card offer"><input type="radio" name="offer" value="${p.o.name}, ${vnd(p.amount)} đ trong ${p.term} tháng"${i===pick?' checked':''}><span class="tag${fit?' fit':tag==='Hạn mức VIP'?' vip':''}">${tag}</span><span class="top">${p.o.name}</span><span class="figure">${vnd(p.amount)} <small>VNĐ</small></span><span class="note">${note}</span><dl><div><dt>Kỳ hạn</dt><dd>${p.term} tháng</dd></div><div><dt>Góp mỗi tháng</dt><dd>${vnd(p.monthly)} đ</dd></div><div><dt>Tổng tiền lãi</dt><dd>${vnd(p.interest)} đ</dd></div><div><dt>Lãi suất phẳng</dt><dd>${nf.format(p.o.rate)}%/năm</dd></div></dl></label>`}).join('');
  /* Giữ chân: chỉ gợi ý một việc khách có thể làm tiếp */
  const tip=!m?['Kiểm tra lại thu nhập đã nhập, hoặc gọi 1900 55 88 54 để được tư vấn.','Sửa thu nhập','income']
-  :!s.vip&&!id?[`Nhập CCCD để xem bạn có được gói VIP đến ${vnd(DEMO.vip.max)} đ không.`,'Nhập CCCD','cccd']
+  :!s.vip&&!id&&max===cap?[`Nhập CCCD để xem bạn có được hạn mức VIP đến ${vnd(DEMO.limit.vip)} đ không.`,'Nhập CCCD','cccd']
   :!income?['Nhập thu nhập để xem khoản góp vừa sức với bạn.','Nhập thu nhập','income']:null;
  $('#boost').hidden=!tip;if(tip){$('#boost p').textContent=tip[0];$('#boost button').textContent=tip[1];$('#boost button').onclick=()=>{show(2);$('#'+tip[2]).focus()}}
  $('#offerNote').hidden=$('#next5').hidden=!m;$('#stop').hidden=true
