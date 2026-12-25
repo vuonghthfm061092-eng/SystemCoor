@@ -310,14 +310,16 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 1px var(--act
 .voucher em{display:inline-block;font:700 13px/20px var(--font-sans);color:#fff;background:var(--brand-red);border-radius:999px;padding:0 10px;margin-bottom:4px}
 .voucher p{line-height:24px}.voucher b{white-space:nowrap}
 .pay{display:flex;flex-direction:column}
-.pay-box{border-radius:var(--radius-lg);background:linear-gradient(180deg,#eef2fa 0%,#dbe4f4 100%);padding:var(--space-8) var(--space-4);text-align:center}
-.pay-box p{font-weight:600}
+.pay-box{border-radius:var(--radius-lg);background:var(--surface-200);border:1px solid var(--hairline);box-shadow:var(--shadow-soft);overflow:hidden;text-align:center}
+.pay-box p{font-weight:600;padding-top:var(--space-6)}
 .figure{display:block;font-size:32px;line-height:36px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .figure small{font-size:16px;letter-spacing:0}
-.pay-box .figure{font-size:44px;line-height:52px;color:var(--brand-red);margin:var(--space-1) 0}
-.pay-box s{color:var(--ink-muted);font-weight:600;font-variant-numeric:tabular-nums}
+.pay-box .figure{display:block;font-size:52px;line-height:60px;font-weight:800;color:var(--brand-red);padding:var(--space-1) var(--space-4) var(--space-4)}
 .pay-box dl,.sum dl{margin:0}
-.pay-box dl{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);margin-top:var(--space-4);padding-top:var(--space-4);border-top:1px solid var(--blue-200)}
+.pay-box dl{display:grid;gap:var(--space-3);padding:var(--space-4) var(--space-6) var(--space-6);background:var(--surface-100);border-top:1px solid var(--hairline)}
+.pay-box dl div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-3);text-align:left}
+.pay-box dl dt{font-size:15px;line-height:24px;color:var(--ink-muted)}.pay-box dl dd{font-size:16px;line-height:24px;color:var(--ink)}
+.pay-box dl .off dd{color:var(--success)}.pay-box dl .line{padding-top:var(--space-3);border-top:1px solid var(--hairline)}
 dt{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}dd{margin:0;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pay .cta{align-self:center;margin:var(--space-6) 0 var(--space-4)}
 
@@ -376,7 +378,7 @@ dt{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}dd{mar
 #stop{margin-top:var(--space-4);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:#eef2fa}
 .demo-end{margin-top:var(--space-3)}
 @media screen and (max-width:940px){
- .calc{gap:var(--space-6)}.pay-box .figure{font-size:36px;line-height:44px}
+ .calc{gap:var(--space-6)}.pay-box .figure{font-size:40px;line-height:48px}.pay-box dl{padding:var(--space-4)}
 }
 @media screen and (max-width:833px){
  #tabs{max-width:none}#tabs button{flex:0 0 44px;padding:0}#tabs button span{display:none}#tabs button[aria-pressed=true]{flex:1}#tabs button[aria-pressed=true] span{display:inline}
@@ -394,7 +396,7 @@ dt{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}dd{mar
  .voucher>div{padding:var(--space-3)}.offer .figure{font-size:28px;line-height:36px}.offer .figure small{font-size:14px}.num{padding:0 var(--space-3)}#amountText+span{display:none}
 }
 @media screen and (max-width:380px){
- .sum dl{grid-template-columns:1fr 1fr}.pay-box dl,.offer dl{gap:var(--space-2)}.offer dd{font-size:15px}
+ .sum dl{grid-template-columns:1fr 1fr}.offer dl{gap:var(--space-2)}.pay-box .figure{font-size:34px;line-height:42px}.pay-box dl dt{font-size:14px}.pay-box dl dd{font-size:15px}.offer dd{font-size:15px}
 }
 @media screen and (max-width:340px){.calc-row label{white-space:normal}.offer dl{grid-template-columns:1fr}.offer .figure{font-size:24px}}
 .site i{font-style:normal}
@@ -428,8 +430,8 @@ dt{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}dd{mar
 <input type="range" id="term" aria-label="Kéo để chọn kỳ hạn vay"><div class="ends"><span id="termMin"></span><span id="termMax"></span></div>
 <div class="voucher"><div><em>HOT</em><p>Giảm tiền góp khi đăng ký vay online</p></div><div><span>Giảm ngay</span><b data-out="cut"></b></div></div>
 </div><div class="pay">
-<div class="pay-box"><p>Tiền góp hằng tháng</p><span class="figure"><span data-out="monthly"></span> <small>VNĐ</small></span><s data-out="before"></s>
-<dl><div><dt>Tương đương mỗi ngày</dt><dd data-out="daily"></dd></div><div><dt>Tổng tiền phải trả</dt><dd data-out="total"></dd></div></dl></div>
+<div class="pay-box"><p>Tiền góp hằng tháng</p><span class="figure"><span data-out="monthly"></span> <small>VNĐ</small></span>
+<dl><div><dt>Trước ưu đãi</dt><dd data-out="before"></dd></div><div class="off"><dt>Ưu đãi vay online</dt><dd data-out="save"></dd></div><div class="line"><dt>Tổng tiền phải trả</dt><dd data-out="total"></dd></div><div><dt>Tương đương mỗi ngày</dt><dd data-out="daily"></dd></div></dl></div>
 <button class="cta" id="start">Kiểm tra miễn phí</button>
 <p class="small" id="terms"></p>
 </div></div></div>
@@ -636,7 +638,7 @@ const out=(k,v)=>$$(`[data-out="${k}"]`).forEach(e=>e.textContent=v);
 function money(){
  const q=quote(s.amount,s.term,DEMO.std.rate);
  for(const k of ['amount','term']){const c=DEMO[k],r=$('#'+k);r.value=s[k];r.style.setProperty('--p',100*(s[k]-c.min)/(c.max-c.min)+'%');r.setAttribute('aria-valuetext',k==='amount'?vnd(s[k])+' đồng':s[k]+' tháng');if(document.activeElement!==$('#'+k+'Text'))$('#'+k+'Text').value=vnd(s[k])}
- out('monthly',vnd(q.monthly));out('monthlyFull',vnd(q.monthly)+' đ');out('before',vnd(q.before)+' VNĐ');out('daily',vnd(q.monthly/30)+' đ');out('total',vnd(q.total)+' đ');
+ out('monthly',vnd(q.monthly));out('monthlyFull',vnd(q.monthly)+' đ');out('before',vnd(q.before)+' đ/tháng');out('save','−'+vnd(Math.round(q.before)-Math.round(q.monthly))+' đ/tháng');out('daily',vnd(q.monthly/30)+' đ');out('total',vnd(q.total)+' đ');
  out('amount',vnd(s.amount)+' đ');out('term',s.term+' tháng');out('cut',vnd(DEMO.cut)+' VNĐ')
 }
 for(const k of ['amount','term']){
