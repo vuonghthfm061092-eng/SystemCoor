@@ -143,9 +143,7 @@ nav a[aria-current],nav a:hover{background:var(--surface-300);color:var(--ink)}
 #menu,.controls,.timeline,#expand,.switch{display:none}.js #expand,.js .controls,.js .timeline,.js .switch{display:flex}
 /* Nút CTA duy nhất: hds-btn--brand cỡ sm. Chữ cách trái 44px để nằm trên phần đỏ */
 
-.intro{flex-direction:column;text-align:center;padding:var(--space-12) 0 var(--space-8)}
-.intro .byline{margin:0 0 var(--space-3);text-wrap:balance}.byline strong{color:var(--brand-blue)}.byline span{white-space:nowrap}
-.intro p{color:var(--ink-muted);margin:var(--space-4) auto 0;max-width:710px;text-wrap:balance}
+.intro{flex-direction:column;text-align:center;padding:var(--space-12) 0}
 .switch{gap:var(--space-1);border-radius:var(--radius-pill);background:var(--surface-300);padding:var(--space-1);width:max-content}
 .switch button{color:var(--ink-muted);padding:0 20px;font-weight:600}
 .switch button[aria-pressed=false]:hover{background:var(--blue-100);color:var(--ink)}
@@ -225,7 +223,7 @@ footer{justify-content:flex-end;padding:0 0 var(--space-8)}footer a{display:grid
 }
 @media screen and (max-width:640px){
  .sub .wrap{padding:0 var(--space-2) 0 var(--space-4)}nav a{min-height:44px}
- .intro{padding:var(--space-8) 0 var(--space-6)}
+ .intro{padding:var(--space-8) 0}
  .controls{justify-content:center}.controls>div:first-child{width:100%;justify-content:space-between}
  .timeline{margin-top:0}.heading{gap:var(--space-3);margin-bottom:var(--space-4)}
  #expand{padding:0;margin-right:4px}summary{gap:var(--space-3)}
@@ -244,7 +242,7 @@ footer{justify-content:flex-end;padding:0 0 var(--space-8)}footer a{display:grid
  nav,.js .switch,.js #menu,.js #expand,.js .controls,.js .timeline,summary .ic,.base,.packet,.halo{display:none!important}
  .sub{margin:0}
  .sub{position:static}.sub .wrap{height:42px;padding:0;border:0;border-radius:0;box-shadow:none}.brand img{height:23px}
- .intro{padding:12px 0 0}.intro .byline{font-size:12pt;margin:0 0 5px}h1{font-size:22pt;line-height:1.1}.intro p{font-size:10.5pt;line-height:1.32;margin:6px 0;max-width:100%}
+ .intro{padding:12px 0 16px}h1{font-size:22pt;line-height:1.1}
  .stage>.wide{padding:0;border:0;box-shadow:none}.route[hidden],.js .route h2{display:block!important}.route h2{font-size:11pt;line-height:1.3;margin:10px 0 4px}
  .map.big{width:88%;margin:auto}
  .js .map .service{color:#fff!important}.js .map .service .tile{fill:var(--brand-blue)!important;stroke:none!important}
@@ -428,8 +426,7 @@ dt{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}dd{mar
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Mục lục"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16"/></svg></button></div></div>
 <main>
 <section id="demo">
-<div class="intro wrap"><div class="byline"><strong>Team Công nghệ</strong> <span>thuộc chức năng <strong>SCL</strong></span></div><h1>Góp ý cải tiến luồng Fast Funnel</h1>
-<p>Team đề xuất ghi nhận thông tin ngay khi khách gửi biểu mẫu đầu tiên, rút gọn bước chọn gói vay và hỗ trợ cả những khách dừng trước khi có mã QR.</p>
+<div class="intro wrap"><h1>Góp ý cải tiến luồng Fast Funnel</h1>
 </div>
 <div class="demo wrap" id="demobox">
 <div class="demo-head"><div><h2>Demo thao tác</h2><p>Số liệu minh họa. Trang không lưu và không gửi thông tin bạn nhập.</p></div><button id="again">Làm lại</button></div>
